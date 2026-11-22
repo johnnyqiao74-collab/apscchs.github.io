@@ -240,6 +240,104 @@
             line-height: 1.5;
         }
 
+        /* --- 中文语言与文化项目 --- */
+        .casp-section {
+            margin: 10px 0 80px;
+            border: 1px solid rgba(0,86,210,0.12);
+            border-radius: 34px;
+            overflow: hidden;
+            background: #f8fbff;
+            box-shadow: 0 20px 50px rgba(19,52,86,0.09);
+        }
+        .casp-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: stretch;
+        }
+        .casp-photo {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        .casp-photo::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 55%, rgba(8,31,55,0.52) 100%);
+            pointer-events: none;
+        }
+        .casp-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .casp-section:hover .casp-photo img { transform: scale(1.025); }
+        .casp-photo-label {
+            position: absolute;
+            left: 24px;
+            bottom: 20px;
+            z-index: 1;
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+        .casp-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 48px;
+            min-height: 0;
+            background: linear-gradient(145deg, #ffffff 0%, #eef5ff 100%);
+        }
+        .casp-content .section-tag {
+            align-self: flex-start;
+            margin-bottom: 16px;
+            padding: 8px 14px;
+        }
+        .casp-title {
+            font-size: 2.35rem;
+            line-height: 1.12;
+            letter-spacing: -0.035em;
+            margin-bottom: 16px;
+        }
+        .casp-text {
+            color: var(--text-sub);
+            font-size: 1.02rem;
+            line-height: 1.75;
+            margin-bottom: 22px;
+        }
+        .casp-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .casp-detail {
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(0,86,210,0.09);
+            background: rgba(255,255,255,0.84);
+        }
+        .casp-detail strong {
+            display: block;
+            color: var(--brand-blue);
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+        .casp-detail span { font-size: 0.92rem; font-weight: 700; }
+        .casp-note {
+            color: #08783e;
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
         /* --- 往期活动归档菜单 (Archive Box) --- */
         .archive-section {
             background: linear-gradient(145deg, #ffffff 0%, #f5f8ff 100%);
@@ -287,26 +385,56 @@
         }
 
         .archive-links {
-            display: flex;
-            justify-content: center;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 16px;
-            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
         }
 
         .btn-archive {
-            display: inline-block;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 44px;
+            align-items: center;
+            gap: 18px;
             background: linear-gradient(135deg, #ffffff 0%, rgba(245, 248, 255, 1) 100%);
             border: 1px solid rgba(0, 86, 210, 0.12);
-            padding: 15px 30px;
-            border-radius: 999px;
+            min-height: 112px;
+            padding: 20px 20px 20px 24px;
+            border-radius: 20px;
             color: var(--text-main);
-            font-size: 0.95rem;
-            font-weight: 600;
             text-decoration: none;
+            text-align: left;
             transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
             box-shadow: 0 8px 18px rgba(0,0,0,0.06);
             position: relative;
             overflow: hidden;
+        }
+        .archive-card-copy { min-width: 0; }
+        .archive-card-title {
+            display: block;
+            color: var(--text-main);
+            font-size: 1rem;
+            line-height: 1.35;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+        .archive-card-desc {
+            display: block;
+            color: var(--text-sub);
+            font-size: 0.82rem;
+            line-height: 1.45;
+        }
+        .archive-card-arrow {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(0,86,210,0.07);
+            color: var(--brand-blue);
+            font-size: 1.15rem;
+            transition: transform 0.35s ease, background 0.35s ease, color 0.35s ease;
         }
 
         .btn-archive::before {
@@ -325,6 +453,11 @@
             color: var(--brand-blue);
             box-shadow: 0 14px 35px rgba(0, 86, 210, 0.16);
             transform: translateY(-3px);
+        }
+        .btn-archive:hover .archive-card-arrow {
+            background: var(--brand-blue);
+            color: #fff;
+            transform: translateX(3px);
         }
 
         .btn-archive:hover::before {
@@ -497,6 +630,14 @@
 
 
         @media (max-width: 768px) {
+            .casp-layout { grid-template-columns: 1fr; }
+            .casp-photo { aspect-ratio: 16 / 9; }
+            .casp-content { padding: 34px 20px; }
+            .casp-title { font-size: 1.9rem; }
+            .casp-details { grid-template-columns: 1fr; }
+            .archive-section { padding: 50px 20px; }
+            .archive-links { grid-template-columns: 1fr; }
+            .archive-title { font-size: 2rem; }
             .upcoming-section { padding: 50px 20px; margin: 60px 0; }
             .upcoming-title { font-size: 2.1rem; }
             .upcoming-text { font-size: 1.05rem; max-width: 100%; }
@@ -510,6 +651,12 @@
         .footer-legal { display: flex; justify-content: center; gap: 20px; }
         .footer-legal a { font-size: 11px; color: #86868b; text-decoration: none; transition: var(--transition); }
         .footer-legal a:hover { color: var(--brand-blue); text-decoration: underline; }
+
+        @media (max-width: 1100px) {
+            .casp-layout { grid-template-columns: 1fr; }
+            .casp-photo { width: 100%; }
+            .casp-content { min-height: auto; }
+        }
 
         @media (max-width: 900px) {
             .hamburger { display: block; }
@@ -576,6 +723,31 @@
             <p class="hero-text" style="color: var(--text-sub);" data-key="events-p2">From vibrant traditional festivals and academic workshops to casual bonding activities, every moment captured here reflects our dedication to fostering a welcoming environment. Explore our gallery to see how we build connections, empower our members, and create lasting memories together.</p>
         </section>
 
+        <section class="casp-section">
+            <div class="casp-layout">
+                <div class="casp-photo">
+                    <img src="CASP_2026.JPEG" alt="Chinese Language and Culture Program classroom activity" data-key-alt="casp-photo-alt">
+                    <span class="casp-photo-label" data-key="casp-photo-label">CLARKSBURG · 2026</span>
+                </div>
+                <div class="casp-content">
+                    <span class="section-tag" data-key="casp-tag">Community Impact</span>
+                    <h2 class="casp-title" data-key="casp-h">Chinese Language &amp; Culture After-School Program</h2>
+                    <p class="casp-text" data-key="casp-p">APSC took over this Clarksburg community program last year and continues to develop it through practical language learning and cultural appreciation. Our bilingual members work together to make every class supportive, interactive, and fun.</p>
+                    <p class="casp-note" data-key="casp-status">This semester is currently in progress.</p>
+                    <div class="casp-details">
+                        <div class="casp-detail">
+                            <strong data-key="casp-schedule-label">Schedule</strong>
+                            <span data-key="casp-schedule">Thursday · 3:30–4:30 PM</span>
+                        </div>
+                        <div class="casp-detail">
+                            <strong data-key="casp-place-label">Location</strong>
+                            <span data-key="casp-place">Snowden Farm ES</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section class="gallery-container">
             
             <div class="gallery-card">
@@ -626,13 +798,62 @@
             <p class="archive-desc" data-key="archive-p">Looking for older activities or minor club meetings? We keep a record of everything we do. Browse our dedicated archive pages below to revisit our historical moments.</p>
             
             <div class="archive-links">
-                <a href="eventg.html" class="btn-archive" data-key="btn-arc7">Graduation Celebration 2026 Archive</a>
-                <a href="eventf.html" class="btn-archive" data-key="btn-arc6">Qingming Festival Event 2026 Archive</a>
-                <a href="eventa.html" class="btn-archive" data-key="btn-arc1">CNY Celebration 2026 Archive</a>
-                <a href="eventb.html" class="btn-archive" data-key="btn-arc2">Xmas Celebration 2025 Archive</a>
-                <a href="eventd.html" class="btn-archive" data-key="btn-arc3">Decorations Fundraiser Archive</a>
-                <a href="eventc.html" class="btn-archive" data-key="btn-arc4">General Meetings Archive</a>
-                <a href="evente.html" class="btn-archive" data-key="btn-arc5">Other Activities Archive</a>
+                <a href="eventh.html" class="btn-archive">
+                    <span class="archive-card-copy">
+                        <span class="archive-card-title" data-key="arc-casp-title">CASP 2026</span>
+                        <span class="archive-card-desc" data-key="arc-casp-desc">View the 2026 community classroom photo.</span>
+                    </span>
+                    <span class="archive-card-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a href="eventg.html" class="btn-archive">
+                    <span class="archive-card-copy">
+                        <span class="archive-card-title" data-key="arc-grad-title">Graduation Celebration 2026</span>
+                        <span class="archive-card-desc" data-key="arc-grad-desc">Celebrating the Class of 2026 and their contributions.</span>
+                    </span>
+                    <span class="archive-card-arrow" aria-hidden="true">→</span>
+                </a>
+                <a href="eventf.html" class="btn-archive">
+                    <span class="archive-card-copy">
+                        <span class="archive-card-title" data-key="arc-qm-title">Qingming Festival 2026</span>
+                        <span class="archive-card-desc" data-key="arc-qm-desc">Remembering traditions and sharing cultural heritage.</span>
+                    </span>
+                    <span class="archive-card-arrow" aria-hidden="true">→</span>
+                </a>
+                <a href="eventa.html" class="btn-archive">
+                    <span class="archive-card-copy">
+                        <span class="archive-card-title" data-key="arc-cny-title">Chinese New Year 2026</span>
+                        <span class="archive-card-desc" data-key="arc-cny-desc">Festival activities, lanterns, food, and community.</span>
+                    </span>
+                    <span class="archive-card-arrow" aria-hidden="true">→</span>
+                </a>
+                <a href="eventb.html" class="btn-archive">
+                    <span class="archive-card-copy">
+                        <span class="archive-card-title" data-key="arc-xmas-title">Christmas Celebration 2025</span>
+                        <span class="archive-card-desc" data-key="arc-xmas-desc">Seasonal celebration and friendship in the APSC community.</span>
+                    </span>
+                    <span class="archive-card-arrow" aria-hidden="true">→</span>
+                </a>
+                <a href="eventd.html" class="btn-archive">
+                    <span class="archive-card-copy">
+                        <span class="archive-card-title" data-key="arc-fundraiser-title">Decorations Fundraiser</span>
+                        <span class="archive-card-desc" data-key="arc-fundraiser-desc">Student-led fundraising and community support.</span>
+                    </span>
+                    <span class="archive-card-arrow" aria-hidden="true">→</span>
+                </a>
+                <a href="eventc.html" class="btn-archive">
+                    <span class="archive-card-copy">
+                        <span class="archive-card-title" data-key="arc-meeting-title">General Meetings</span>
+                        <span class="archive-card-desc" data-key="arc-meeting-desc">Planning sessions, team updates, and member collaboration.</span>
+                    </span>
+                    <span class="archive-card-arrow" aria-hidden="true">→</span>
+                </a>
+                <a href="evente.html" class="btn-archive">
+                    <span class="archive-card-copy">
+                        <span class="archive-card-title" data-key="arc-other-title">Other Activities</span>
+                        <span class="archive-card-desc" data-key="arc-other-desc">Additional gatherings, service, and community initiatives.</span>
+                    </span>
+                    <span class="archive-card-arrow" aria-hidden="true">→</span>
+                </a>
             </div>
         </section>
 
@@ -673,10 +894,19 @@
                 'gal-date3': 'Academic Support', 'gal-title3': 'Buddy-Based ESOL Support System Kickoff', 'gal-desc3': 'Starting the semester strong with our collaborative study session.',
                 'upcoming-badge': 'COMING SOON', 'upcoming-h': 'Coming Soon', 'upcoming-p': 'Our next chapter is being designed for a refined cultural experience. Stay tuned for the official event details—we\'ll share the date and format soon, and look forward to welcoming you to the next gathering.',
                 'archive-h': 'Past Event Archive', 'archive-p': 'Looking for older activities or minor club meetings? We keep a record of everything we do. Browse our dedicated archive pages below to revisit our historical moments.',
+                'arc-casp-title': 'CASP 2026', 'arc-casp-desc': 'View the 2026 community classroom photo.',
+                'arc-grad-title': 'Graduation Celebration 2026', 'arc-grad-desc': 'Celebrating the Class of 2026 and their contributions.',
+                'arc-qm-title': 'Qingming Festival 2026', 'arc-qm-desc': 'Remembering traditions and sharing cultural heritage.',
+                'arc-cny-title': 'Chinese New Year 2026', 'arc-cny-desc': 'Festival activities, lanterns, food, and community.',
+                'arc-xmas-title': 'Christmas Celebration 2025', 'arc-xmas-desc': 'Seasonal celebration and friendship in the APSC community.',
+                'arc-fundraiser-title': 'Decorations Fundraiser', 'arc-fundraiser-desc': 'Student-led fundraising and community support.',
+                'arc-meeting-title': 'General Meetings', 'arc-meeting-desc': 'Planning sessions, team updates, and member collaboration.',
+                'arc-other-title': 'Other Activities', 'arc-other-desc': 'Additional gatherings, service, and community initiatives.',
                 'collab-h': 'Partner with Us',
                 'collab-p': 'We are always looking to collaborate with different clubs or organizations to co-host impactful events. If you are interested in creating something meaningful together, please do not hesitate to reach out via any of our contact methods.',
                 'btn-collab-link': 'Contact Us to Collaborate',
-                'btn-arc1': 'CNY Celebration 2026 Archive', 'btn-arc2': 'Xmas Celebration 2025 Archive', 'btn-arc3': 'Decorations Fundraiser Archive', 'btn-arc4': 'General Meetings Archive', 'btn-arc5': 'Other Activities Archive', 'btn-arc6': 'Qingming Festival Event 2026 Archive', 'btn-arc7': 'Graduation Celebration 2026 Archive',
+                'btn-arc1': 'CNY Celebration 2026 Archive', 'btn-arc2': 'Xmas Celebration 2025 Archive', 'btn-arc3': 'Decorations Fundraiser Archive', 'btn-arc4': 'General Meetings Archive', 'btn-arc5': 'Other Activities Archive', 'btn-arc6': 'Qingming Festival Event 2026 Archive', 'btn-arc7': 'Graduation Celebration 2026 Archive', 'btn-arc-casp': 'CASP 2026 Photo Archive',
+                'casp-tag': 'Community Impact', 'casp-h': 'Chinese Language & Culture After-School Program', 'casp-p': 'APSC took over this Clarksburg community program last year and continues to develop it through practical language learning and cultural appreciation. Our bilingual members work together to make every class supportive, interactive, and fun. No class will be held during the Thanksgiving holiday.', 'casp-status': 'This semester is currently in progress.', 'casp-schedule-label': 'Schedule', 'casp-schedule': 'Thursday · 3:30–4:30 PM', 'casp-place-label': 'Location', 'casp-place': 'Snowden Farm ES', 'casp-photo-label': 'CLARKSBURG · 2026', 'casp-photo-alt': 'APSC students participating in a Chinese Language and Culture Program classroom activity',
                 'nav-privacy': 'Privacy Policy', 'nav-terms': 'Terms of Use', 'footer-cp': '© 2026 ASIAN PEER SUPPORT CLUB | CLARKSBURG HIGH SCHOOL'
             },
             'zh-hans': {
@@ -689,10 +919,19 @@
                 'gal-date3': '学术支持', 'gal-title3': '伙伴式ESOL支持系统启动', 'gal-desc3': '通过我们的协作学习课程强势开启新学期。',
                 'upcoming-badge': '敬请期待', 'upcoming-h': '敬请期待', 'upcoming-p': '我们正在筹划下一场更高品质的活动，敬请期待。请保持关注，我们会尽快公布更多详情，期待与您一同参与下一次精彩聚会。',
                 'archive-h': '往期活动归档', 'archive-p': '正在寻找早期的活动或小型社团会议记录？我们记录了所做的一切。请浏览下方的专属归档页面，重温我们的历史时刻。',
+                'arc-casp-title': 'CASP 2026 中文项目', 'arc-casp-desc': '查看 2026 年社区课堂照片。',
+                'arc-grad-title': '2026 毕业庆典', 'arc-grad-desc': '庆祝2026届毕业生及其杰出贡献。',
+                'arc-qm-title': '2026 清明节活动', 'arc-qm-desc': '缅怀传统，分享中华文化遗产。',
+                'arc-cny-title': '2026 农历新年庆典', 'arc-cny-desc': '节日活动、灯笼、美食与社区交流。',
+                'arc-xmas-title': '2025 圣诞庆典', 'arc-xmas-desc': '在 APSC 社区中感受节日与友谊。',
+                'arc-fundraiser-title': '装饰义卖活动', 'arc-fundraiser-desc': '由学生主导的筹款与社区支持。',
+                'arc-meeting-title': '常规会议', 'arc-meeting-desc': '规划会议、团队更新与成员协作。',
+                'arc-other-title': '其他活动', 'arc-other-desc': '更多聚会、服务与社区倡议。',
                 'collab-h': '合作伙伴与意向',
                 'collab-p': '我们非常希望与不同的社团或组织共同合作创办活动。如果您有兴趣与我们一同创造有意义的体验，请随时通过我们提供的任一联系方式与我们取得联系。',
                 'btn-collab-link': '立即联系我们',
-                'btn-arc1': '2026农历新年庆祝活动归档', 'btn-arc2': '2025圣诞庆祝活动归档', 'btn-arc3': '装饰义卖活动归档', 'btn-arc4': '常规会议活动归档', 'btn-arc5': '其他活动归档', 'btn-arc6': '2026清明节活动归档', 'btn-arc7': '2026毕业庆典活动归档',
+                'btn-arc1': '2026农历新年庆祝活动归档', 'btn-arc2': '2025圣诞庆祝活动归档', 'btn-arc3': '装饰义卖活动归档', 'btn-arc4': '常规会议活动归档', 'btn-arc5': '其他活动归档', 'btn-arc6': '2026清明节活动归档', 'btn-arc7': '2026毕业庆典活动归档', 'btn-arc-casp': 'CASP 2026照片归档',
+                'casp-tag': '社区影响力', 'casp-h': '中文语言与文化课后项目', 'casp-p': 'APSC 于去年接手这一 Clarksburg 社区项目，并持续通过实用的语言学习和文化欣赏推动项目发展。我们的双语成员互相合作，让每一次课堂都充满支持、互动与乐趣。感恩节假期暂停课堂。', 'casp-status': '本学期项目正在进行中。', 'casp-schedule-label': '上课时间', 'casp-schedule': '周四 · 下午3:30–4:30', 'casp-place-label': '上课地点', 'casp-place': 'Snowden Farm ES', 'casp-photo-label': '克拉克斯堡 · 2026', 'casp-photo-alt': 'APSC 学员参与中文语言与文化项目课堂活动',
                 'nav-privacy': '隐私政策', 'nav-terms': '使用条款'
             },
             'zh-hant': {
@@ -705,10 +944,19 @@
                 'gal-date3': '學術支持', 'gal-title3': '伙伴式ESOL支持系統啟動', 'gal-desc3': '通過我們的協作學習課程強勢開啟新學期。',
                 'upcoming-badge': '敬請期待', 'upcoming-h': '敬請期待', 'upcoming-p': '我們正在籌劃下一場更高品質的活動，敬請期待。請保持關注，我們會儘快公布更多細節，期待與您一同參與下一次精彩聚會。',
                 'archive-h': '往期活動歸檔', 'archive-p': '正在尋找早期的活動或小型社團會議記錄？我們記錄了所做的一切。請瀏覽下方的專屬歸檔頁面，重溫我們的歷史時刻。',
+                'arc-casp-title': 'CASP 2026 中文項目', 'arc-casp-desc': '查看 2026 年社區課堂照片。',
+                'arc-grad-title': '2026 畢業慶典', 'arc-grad-desc': '慶祝2026屆畢業生及其傑出貢獻。',
+                'arc-qm-title': '2026 清明節活動', 'arc-qm-desc': '緬懷傳統，分享中華文化遺產。',
+                'arc-cny-title': '2026 農曆新年慶典', 'arc-cny-desc': '節日活動、燈籠、美食與社區交流。',
+                'arc-xmas-title': '2025 聖誕慶典', 'arc-xmas-desc': '在 APSC 社區中感受節日與友誼。',
+                'arc-fundraiser-title': '裝飾義賣活動', 'arc-fundraiser-desc': '由學生主導的籌款與社區支持。',
+                'arc-meeting-title': '常規會議', 'arc-meeting-desc': '規劃會議、團隊更新與成員協作。',
+                'arc-other-title': '其他活動', 'arc-other-desc': '更多聚會、服務與社區倡議。',
                 'collab-h': '合作夥伴與意向',
                 'collab-p': '我們非常希望與不同的社團或組織共同合作創辦活動。如果您有興趣與我們一同創造有意義的體驗，請隨時通過我們提供的任一聯繫方式與我們取得聯繫。',
                 'btn-collab-link': '立即聯繫我們',
-                'btn-arc1': '2026農曆新年慶祝活動歸檔', 'btn-arc2': '2025聖誕慶祝活動歸檔', 'btn-arc3': '裝飾義賣活動歸檔', 'btn-arc4': '常規會議活動歸檔', 'btn-arc5': '其他活動歸檔', 'btn-arc6': '2026清明節活動歸檔', 'btn-arc7': '2026畢業慶典活動歸檔',
+                'btn-arc1': '2026農曆新年慶祝活動歸檔', 'btn-arc2': '2025聖誕慶祝活動歸檔', 'btn-arc3': '裝飾義賣活動歸檔', 'btn-arc4': '常規會議活動歸檔', 'btn-arc5': '其他活動歸檔', 'btn-arc6': '2026清明節活動歸檔', 'btn-arc7': '2026畢業慶典活動歸檔', 'btn-arc-casp': 'CASP 2026照片歸檔',
+                'casp-tag': '社區影響力', 'casp-h': '中文語言與文化課後項目', 'casp-p': 'APSC 於去年接手這項 Clarksburg 社區項目，並持續透過實用的語言學習與文化欣賞推動發展。我們的雙語成員互相合作，讓每一次課堂都充滿支持、互動與樂趣。感恩節假期暫停課堂。', 'casp-status': '本學期項目正在進行中。', 'casp-schedule-label': '上課時間', 'casp-schedule': '週四 · 下午3:30–4:30', 'casp-place-label': '上課地點', 'casp-place': 'Snowden Farm ES', 'casp-photo-label': '克拉克斯堡 · 2026', 'casp-photo-alt': 'APSC 學員參與中文語言與文化項目課堂活動',
                 'nav-privacy': '隱私政策', 'nav-terms': '使用條款'
             },
             'ko': {
@@ -721,6 +969,15 @@
                 'gal-date3': '학업 지원', 'gal-title3': '버디 기반 ESOL 지원 시스템 시작', 'gal-desc3': '협력 학습 세션으로 학기를 강력하게 시작합니다.',
                 'upcoming-badge': '곧 공개됩니다', 'upcoming-h': '곧 공개됩니다', 'upcoming-p': '다음 이벤트를 더 세련된 문화 경험으로 준비 중입니다. 자세한 일정과 내용은 곧 공개될 예정이니 계속 관심을 가져주세요.',
                 'archive-h': '과거 이벤트 아카이브', 'archive-p': '이전 활동이나 소규모 클럽 회의를 찾고 계십니까? 우리는 우리가 하는 모든 것을 기록합니다. 아래의 전용 아카이브 페이지를 탐색하여 우리의 역사적 순간을 다시 방문하십시오.',
+                'arc-casp-title': 'CASP 2026 중국어 프로그램', 'arc-casp-desc': '2026년 지역사회 수업 사진 보기.',
+                'arc-grad-title': '2026 졸업 축하', 'arc-grad-desc': '2026년 졸업생과 그들의 기여를 축하합니다.',
+                'arc-qm-title': '2026 청명절', 'arc-qm-desc': '전통을 기억하고 문화 유산을 나눕니다.',
+                'arc-cny-title': '2026 설날', 'arc-cny-desc': '축제 활동, 등불, 음식과 지역사회.',
+                'arc-xmas-title': '2025 크리스마스 축하', 'arc-xmas-desc': 'APSC 지역사회에서 계절 축하와 우정을 나눕니다.',
+                'arc-fundraiser-title': '장식 기금 마련', 'arc-fundraiser-desc': '학생 주도 모금과 지역사회 지원.',
+                'arc-meeting-title': '정기 회의', 'arc-meeting-desc': '기획 세션, 팀 업데이트 및 협업.',
+                'arc-other-title': '기타 활동', 'arc-other-desc': '추가 모임, 봉사 및 지역사회 활동.',
+                'casp-tag': '지역사회 영향', 'casp-h': '중국어 및 문화 방과후 프로그램', 'casp-p': 'APSC는 작년에 클락스버그 지역사회 프로그램을 이어받아 실용적인 언어 학습과 문화 감상을 통해 계속 발전시키고 있습니다. 추수감사절 연휴에는 수업이 없습니다.', 'casp-status': '이번 학기 진행 중.', 'casp-schedule-label': '시간', 'casp-schedule': '목요일 · 오후 3:30–4:30', 'casp-place-label': '장소', 'casp-place': 'Snowden Farm ES', 'casp-photo-label': 'CLARKSBURG · 2026', 'casp-photo-alt': '중국어 및 문화 프로그램 수업에 참여하는 APSC 학생들',
                 'collab-h': '파트너십 안내',
                 'collab-p': '우리는 의미 있는 이벤트를 공동 주최하기 위해 다양한 클럽이나 조직과 협력하기를 항상 원합니다. 함께 의미 있는 것을 만드는 데 관심이 있는 경우 제공된 연락 방법 중 하나를 통해 언제든지 문의하십시오.',
                 'btn-collab-link': '협업 문의하기',
@@ -737,6 +994,15 @@
                 'gal-date3': '学術サポート', 'gal-title3': 'バディベースESOLサポートシステム開始', 'gal-desc3': '協力的な学習セッションで学期を強力に開始します。',
                 'upcoming-badge': 'ご期待ください', 'upcoming-h': 'ご期待ください', 'upcoming-p': '次のイベントは、より洗練された文化体験として現在準備中です。詳細な日程や内容はまもなく公開されますので、ぜひご注目ください。',
                 'archive-h': '過去のイベントアーカイブ', 'archive-p': '古い活動や小規模なクラブの会議をお探しですか？私たちはすべての記録を保持しています。以下のアーカイブページをご覧ください。',
+                'arc-casp-title': 'CASP 2026 中国語プログラム', 'arc-casp-desc': '2026年の地域社会の授業写真を見る。',
+                'arc-grad-title': '2026年卒業式', 'arc-grad-desc': '2026年卒業生とその貢献を祝います。',
+                'arc-qm-title': '2026年清明節', 'arc-qm-desc': '伝統をたどり文化遺産を共有します。',
+                'arc-cny-title': '2026年春節', 'arc-cny-desc': '祭り、提灯、食事、地域交流。',
+                'arc-xmas-title': '2025年クリスマス', 'arc-xmas-desc': 'APSCコミュニティで季節のお祝いと友情を共有。',
+                'arc-fundraiser-title': '装飾品チャリティー', 'arc-fundraiser-desc': '学生による資金調達と地域支援。',
+                'arc-meeting-title': '定例会議', 'arc-meeting-desc': '企画会議、チーム更新、メンバー協力。',
+                'arc-other-title': 'その他の活動', 'arc-other-desc': '追加の集会、奉仕、地域活動。',
+                'casp-tag': '地域社会への貢献', 'casp-h': '中国語・文化アフタースクールプログラム', 'casp-p': 'APSCは昨年このクラークスバーグの地域プログラムを引き継ぎ、実用的な語学学習と文化理解を通じて成長を続けています。感謝祭休暇中は授業を行いません。', 'casp-status': '今学期実施中。', 'casp-schedule-label': '時間', 'casp-schedule': '木曜日 · 午後3:30–4:30', 'casp-place-label': '場所', 'casp-place': 'Snowden Farm ES', 'casp-photo-label': 'CLARKSBURG · 2026', 'casp-photo-alt': '中国語・文化プログラムの授業に参加するAPSCメンバー',
                 'collab-h': 'パートナーシップのご案内',
                 'collab-p': '私たちは、有意義なイベントを共催するために、さまざまなクラブや組織との協力を常に求めています。一緒に何かを作り上げることに興味がある方は、提供されている連絡方法のいずれかからお気軽にお問い合わせください。',
                 'btn-collab-link': 'コラボレーションについて問い合わせる',
@@ -753,6 +1019,15 @@
                 'gal-date3': 'Apoyo Académico', 'gal-title3': 'Sistema de Soporte ESOL Basado en Pares', 'gal-desc3': 'Comenzar el semestre con fuerza con nuestra sesión de estudio colaborativa.',
                 'upcoming-badge': 'Próximamente', 'upcoming-h': 'Próximamente', 'upcoming-p': 'Nuestro próximo evento se está preparando como una experiencia cultural más refinada. Mantente atento a los detalles oficiales; pronto compartiremos la fecha y la programación.',
                 'archive-h': 'Archivo de Eventos Pasados', 'archive-p': '¿Buscas actividades más antiguas o reuniones menores del club? Mantenemos un registro de todo lo que hacemos. Explora nuestras páginas de archivo dedicadas a continuación.',
+                'arc-casp-title': 'Programa CASP 2026', 'arc-casp-desc': 'Ver la foto de clase comunitaria de 2026.',
+                'arc-grad-title': 'Celebración de Graduación 2026', 'arc-grad-desc': 'Celebramos a la clase de 2026 y sus aportes.',
+                'arc-qm-title': 'Festival Qingming 2026', 'arc-qm-desc': 'Recordamos tradiciones y compartimos patrimonio cultural.',
+                'arc-cny-title': 'Año Nuevo Chino 2026', 'arc-cny-desc': 'Actividades festivas, faroles, comida y comunidad.',
+                'arc-xmas-title': 'Navidad 2025', 'arc-xmas-desc': 'Celebración y amistad en la comunidad APSC.',
+                'arc-fundraiser-title': 'Recaudación de Decoraciones', 'arc-fundraiser-desc': 'Recaudación estudiantil y apoyo comunitario.',
+                'arc-meeting-title': 'Reuniones Generales', 'arc-meeting-desc': 'Planificación, novedades del equipo y colaboración.',
+                'arc-other-title': 'Otras Actividades', 'arc-other-desc': 'Encuentros, servicio e iniciativas comunitarias.',
+                'casp-tag': 'Impacto Comunitario', 'casp-h': 'Programa Extraescolar de Lengua y Cultura China', 'casp-p': 'APSC asumió este programa comunitario de Clarksburg el año pasado y continúa desarrollándolo mediante el aprendizaje práctico del idioma y la apreciación cultural. No habrá clase durante las vacaciones de Acción de Gracias.', 'casp-status': 'Este semestre está en curso.', 'casp-schedule-label': 'Horario', 'casp-schedule': 'Jueves · 3:30–4:30 PM', 'casp-place-label': 'Lugar', 'casp-place': 'Snowden Farm ES', 'casp-photo-label': 'CLARKSBURG · 2026', 'casp-photo-alt': 'Estudiantes de APSC participando en una clase del Programa de Lengua y Cultura China',
                 'collab-h': 'Colabora con Nosotros',
                 'collab-p': 'Siempre buscamos colaborar con diferentes clubes u organizaciones para coorganizar eventos impactantes. Si estás interesado en crear algo significativo juntos, no dudes en contactarnos a través de cualquiera de nuestros medios.',
                 'btn-collab-link': 'Contáctanos para colaborar',
@@ -769,6 +1044,15 @@
                 'gal-date3': 'Soutien Académique', 'gal-title3': 'Système de Support ESOL Basé sur les Pairs', 'gal-desc3': 'Commencer le semestre en force avec notre session d\'étude collaborative.',
                 'upcoming-badge': 'À venir', 'upcoming-h': 'À venir', 'upcoming-p': 'Notre prochain événement est en cours de préparation pour offrir une expérience culturelle plus raffinée. Restez à l\'écoute pour les détails officiels : date et programme seront bientôt partagés.',
                 'archive-h': 'Archives des Événements Passés', 'archive-p': 'Vous recherchez des activités plus anciennes ou des réunions de club mineures ? Nous gardons une trace de tout ce que nous faisons. Parcourez nos pages d\'archives dédiées ci-dessous.',
+                'arc-casp-title': 'Programme CASP 2026', 'arc-casp-desc': 'Voir la photo de classe communautaire de 2026.',
+                'arc-grad-title': 'Célébration de remise des diplômes 2026', 'arc-grad-desc': 'Célébrons la promotion 2026 et ses contributions.',
+                'arc-qm-title': 'Festival Qingming 2026', 'arc-qm-desc': 'Souvenons-nous des traditions et partageons la culture.',
+                'arc-cny-title': 'Nouvel An chinois 2026', 'arc-cny-desc': 'Activités, lanternes, gastronomie et communauté.',
+                'arc-xmas-title': 'Célébration de Noël 2025', 'arc-xmas-desc': 'Célébrations saisonnières et amitiés au sein d\'APSC.',
+                'arc-fundraiser-title': 'Collecte de décorations', 'arc-fundraiser-desc': 'Collecte dirigée par les étudiants et soutien communautaire.',
+                'arc-meeting-title': 'Réunions générales', 'arc-meeting-desc': 'Planification, mises à jour et collaboration.',
+                'arc-other-title': 'Autres activités', 'arc-other-desc': 'Rassemblements, service et initiatives communautaires.',
+                'casp-tag': 'Impact communautaire', 'casp-h': 'Programme périscolaire de langue et culture chinoises', 'casp-p': 'APSC a repris ce programme communautaire de Clarksburg l\'année dernière et continue de le développer grâce à l\'apprentissage pratique de la langue et à la découverte culturelle. Aucun cours pendant les vacances de Thanksgiving.', 'casp-status': 'Programme en cours ce semestre.', 'casp-schedule-label': 'Horaire', 'casp-schedule': 'Jeudi · 15 h 30–16 h 30', 'casp-place-label': 'Lieu', 'casp-place': 'Snowden Farm ES', 'casp-photo-label': 'CLARKSBURG · 2026', 'casp-photo-alt': 'Membres d\'APSC participant à un cours du programme de langue et culture chinoises',
                 'collab-h': 'Devenez Partenaire',
                 'collab-p': 'Nous cherchons toujours à collaborer avec différents clubs ou organisations pour co-organiser des événements percutants. Si vous souhaitez créer quelque chose de significatif ensemble, n\'hésitez pas à nous contacter par l\'un de nos moyens de communication.',
                 'btn-collab-link': 'Contactez-nous pour collaborer',
@@ -797,6 +1081,10 @@
             if (i18n[lang] && i18n[lang][key]) {
                 el.innerText = i18n[lang][key];
             }
+        });
+        document.querySelectorAll('[data-key-alt]').forEach(el => {
+            const key = el.getAttribute('data-key-alt');
+            if (i18n[lang] && i18n[lang][key]) el.alt = i18n[lang][key];
         });
     }
 

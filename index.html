@@ -426,6 +426,98 @@
         /* ── GRID ── */
         .grid-section { display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: center; margin-bottom: 120px; }
 
+        /* ── CHINESE LANGUAGE & CULTURE PROGRAM ── */
+        .clcp-section {
+            margin-bottom: 120px;
+            padding: 56px;
+            border: 1px solid rgba(0,86,210,0.12);
+            border-radius: 34px;
+            background: linear-gradient(145deg, #f8fbff 0%, #ffffff 68%, #edf5ff 100%);
+            box-shadow: 0 24px 60px rgba(19,52,86,0.08);
+        }
+        .clcp-heading { max-width: 760px; margin: 0 auto 38px; text-align: center; }
+        .clcp-heading .section-title { margin-bottom: 14px; }
+        .clcp-heading .section-p { max-width: 680px; margin: 0 auto; }
+        .clcp-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 34px;
+            align-items: center;
+        }
+        .clcp-photo {
+            aspect-ratio: 16 / 9;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 18px 38px rgba(19,52,86,0.12);
+        }
+        .clcp-photo::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 58%, rgba(8,31,55,0.48) 100%);
+            pointer-events: none;
+        }
+        .clcp-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .clcp-photo:hover img { transform: scale(1.025); }
+        .clcp-photo-label {
+            position: absolute;
+            left: 22px;
+            bottom: 18px;
+            z-index: 1;
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+        .clcp-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .clcp-card {
+            padding: 22px;
+            border: 1px solid rgba(0,86,210,0.10);
+            border-radius: 18px;
+            background: rgba(255,255,255,0.88);
+        }
+        .clcp-card-wide { grid-column: 1 / -1; }
+        .clcp-card strong {
+            display: block;
+            color: var(--brand-blue);
+            font-size: 1.65rem;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+        .clcp-card h3 { font-size: 1rem; margin-bottom: 7px; }
+        .clcp-card p { color: var(--text-sub); font-size: 0.92rem; line-height: 1.55; }
+        .clcp-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            color: #08783e;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .clcp-status::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22a66f;
+            box-shadow: 0 0 0 5px rgba(34,166,111,0.10);
+        }
+
         /* ── EVENTS ── */
         .events-gallery { display: flex; flex-direction: column; gap: 30px; max-width: 940px; margin: 0 auto 40px; }
         .events-gallery img {
@@ -679,6 +771,9 @@
             .orb-1 { width: 280px; height: 280px; right: -80px; top: -80px;}
             .orb-2 { width: 200px; height: 200px; left: -60px;}
             .orb-3 { display: none;}
+            .clcp-section { padding: 38px 20px; margin-bottom: 80px; }
+            .clcp-grid { grid-template-columns: 1fr; }
+            .clcp-photo { aspect-ratio: 16 / 9; }
             .hero-content { max-width: 100%; padding: 0 20px; }
             .hero-logo-large { width: 160px; }
             .hero-title { font-size: 2rem; }
@@ -888,6 +983,44 @@
             </div>
             <img src="calligraphy_work.jpg" class="img-frame tilt-card reveal reveal-right"
                 style="transition: transform 0.1s ease, box-shadow 0.4s ease;">
+        </section>
+
+        <!-- CHINESE LANGUAGE & CULTURE PROGRAM -->
+        <section class="clcp-section" id="chinese-culture-program">
+            <div class="clcp-heading">
+                <span class="section-tag reveal" data-key="clcp-tag">Community Impact Program</span>
+                <h2 class="section-title reveal reveal-delay-1" data-key="clcp-title">Chinese Language &amp; Culture After-School Program</h2>
+                <p class="section-p reveal reveal-delay-2" data-key="clcp-p">
+                    Since APSC took over last year, the program has continued to grow in Clarksburg through practical language learning and meaningful cultural appreciation.
+                </p>
+            </div>
+            <div class="clcp-grid">
+                <div class="clcp-photo reveal reveal-left">
+                    <img src="CASP_2026.JPEG" alt="APSC students teaching children at the 2026 Chinese Language and Culture Program" data-key-alt="clcp-photo-alt">
+                    <span class="clcp-photo-label" data-key="clcp-photo-label">CLARKSBURG · 2026</span>
+                </div>
+                <div class="clcp-content reveal reveal-right">
+                    <div class="clcp-card clcp-card-wide">
+                        <span class="clcp-status" data-key="clcp-status">This semester is in progress</span>
+                        <h3 data-key="clcp-schedule-h">Weekly classes</h3>
+                        <p data-key="clcp-schedule-p"><strong style="display:inline;font-size:1.15rem;">Thursday</strong><br>3:30–4:30 PM<br>Snowden Farm Elementary School</p>
+                    </div>
+                    <div class="clcp-card">
+                        <strong>1</strong>
+                        <h3 data-key="clcp-community-h">Community</h3>
+                        <p data-key="clcp-community-p">Serving the Clarksburg community through accessible cultural learning.</p>
+                    </div>
+                    <div class="clcp-card">
+                        <strong data-key="clcp-team-value">Bilingual</strong>
+                        <h3 data-key="clcp-team-h">Student Team</h3>
+                        <p data-key="clcp-team-p">Our bilingual members collaborate to make every class engaging and useful.</p>
+                    </div>
+                    <div class="clcp-card clcp-card-wide">
+                        <h3 data-key="clcp-holiday-h">Thanksgiving Notice</h3>
+                        <p data-key="clcp-holiday-p">No class will be held during the Thanksgiving holiday.</p>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- EVENTS -->
@@ -1120,6 +1253,7 @@
             'yt-title': 'Our Traditions', 'yt-sub': 'Watch our club\'s exclusive series on Lunar New Year traditions.',
             'sponsor-h': 'Empower Our Mission', 'sponsor-p': 'Become a driving force behind APSC. Your sponsorship helps us foster cultural exchange, host inclusive events, and build a stronger, more supportive student community. Let\'s create an impact together.', 'sponsor-btn': 'Become a Sponsor',
             'culture-h': 'The Aesthetic of Hanzi', 'culture-p1': 'Calligraphy is a meditative dance of ink and soul.', 'culture-p2': 'Every stroke carries history.',
+            'clcp-tag': 'Community Impact Program', 'clcp-title': 'Chinese Language & Culture After-School Program', 'clcp-p': 'Since APSC took over last year, the program has continued to grow in Clarksburg through practical language learning and meaningful cultural appreciation. Our bilingual members collaborate to create a supportive, interactive, and enjoyable learning environment where every class is designed to help students connect with language and culture.', 'clcp-status': 'This semester is in progress', 'clcp-schedule-h': 'Weekly classes', 'clcp-schedule-p': 'Thursday — 3:30–4:30 PM at Snowden Farm Elementary School', 'clcp-community-h': 'Community', 'clcp-community-p': 'Serving the Clarksburg community through accessible cultural learning.', 'clcp-team-value': 'Bilingual', 'clcp-team-h': 'Student Team', 'clcp-team-p': 'Our bilingual members collaborate to make every class engaging and useful.', 'clcp-holiday-h': 'Thanksgiving Notice', 'clcp-holiday-p': 'No class will be held during the Thanksgiving holiday.', 'clcp-photo-alt': 'APSC students teaching children at the 2026 Chinese Language and Culture Program', 'clcp-photo-label': 'CLARKSBURG · 2026',
             'events-prev-h': 'Our Activities', 'events-prev-p': 'Discover the vibrant events and workshops hosted by our community.', 'events-link': 'Explore all APSC Events →', 'loader-info': 'Preparing your experience', 'clcp-tag': 'Chinese Language & Culture Program', 'clcp-title': 'Chinese Language and Culture Program', 'clcp-p1': 'On June 4, 2026, our Chinese Language and Culture Program concluded a meaningful semester at Snowden Farm Elementary School. Students explored Mandarin, traditional arts, and community learning together.', 'clcp-p2': 'Next year, we look forward to returning to Snowden Farm Elementary School and beginning a new chapter at Wilson Wims Elementary School. Stay tuned for more cultural lessons and celebrations.', 'clcp-photo-alt': 'Photo of Chinese Language and Culture Program activities',
             'aanhpi-h': 'Celebrate AANHPI Heritage Month', 'aanhpi-p1': 'May is Asian American, Native Hawaiian, and Pacific Islander Heritage Month! Join us in honoring the rich cultures, histories, and contributions of the AANHPI community.', 'aanhpi-p2': 'Throughout the month, we will be hosting a series of events, workshops, and cultural showcases. Check out our upcoming poster for detailed schedules and featured activities. Let\'s celebrate our diversity and strengthen our community together!',
             'meet-h': 'WEEKLY GATHERING', 'meet-p1': 'Mondays @ Lunch | Room 244A', 'meet-p2': 'Next Meeting: June 5th, 2026',
@@ -1143,6 +1277,7 @@
             'yt-title': '探索我们的传统', 'yt-sub': '观看由我们社团独家制作的春节传统系列视频。',
             'sponsor-h': '赋能我们的使命', 'sponsor-p': '成为 APSC 背后的驱动力。您的赞助将帮助我们促进文化交流，举办包容性活动，并建立一个更强大、互助的学生社区。让我们共同创造影响力。', 'sponsor-btn': '成为赞助商',
             'culture-h': '汉字美学之韵', 'culture-p1': '书法是笔墨与心灵的禅意共舞。', 'culture-p2': '每一笔一划都承载着历史。',
+            'clcp-tag': '社区影响力项目', 'clcp-title': '中文语言与文化课后项目', 'clcp-p': '自从 APSC 于去年接手以来，本项目在 Clarksburg 社区持续良好发展。我们把实用的语言学习和文化欣赏融入支持、互动且有趣的环境中；优秀的双语成员共同协作，力求让每一次课堂都更完善、更有帮助。', 'clcp-status': '本学期项目正在进行中', 'clcp-schedule-h': '每周课堂', 'clcp-schedule-p': '周四下午 3:30–4:30 · Snowden Farm Elementary School', 'clcp-community-h': '社区', 'clcp-community-p': '通过轻松可及的文化学习服务 Clarksburg 社区。', 'clcp-team-value': '双语团队', 'clcp-team-h': '学生团队', 'clcp-team-p': '我们的双语成员互相合作，让每堂课更互动、更实用。', 'clcp-holiday-h': '感恩节安排', 'clcp-holiday-p': '感恩节假期暂停课堂。', 'clcp-photo-alt': 'APSC 成员在2026年中文语言与文化项目中带领儿童学习', 'clcp-photo-label': '克拉克斯堡 · 2026',
             'events-prev-h': '我们的活动', 'events-prev-p': '探索我们社区举办的丰富多彩的活动与工作坊。', 'events-link': '浏览所有 APSC 活动 →', 'loader-info': '正在准备您的体验', 'clcp-tag': '中文语言与文化项目', 'clcp-title': 'Snowden Farm 小学本学期项目已圆满结束', 'clcp-p1': '2026年6月4日，我们的中文语言与文化项目在 Snowden Farm 小学顺利完成了一个意义深远的学期。学生们一起探索中文、传统艺术和文化交流。', 'clcp-p2': '明年我们期待重返 Snowden Farm 小学，并与 Wilson Wims 小学开启新的篇章。敬请期待更多文化课程与庆典。', 'clcp-photo-alt': '中文语言与文化项目活动照片',
             'aanhpi-h': '庆祝亚太裔传统月', 'aanhpi-p1': '五月是亚裔美国人、夏威夷原住民和太平洋岛民（AANHPI）传统月！加入我们，共同向 AANHPI 社区丰富的文化、历史和贡献致敬。', 'aanhpi-p2': '在整个月里，我们将举办一系列活动、工作坊和文化展示。请查看我们即将发布的海报以了解详细日程和特色活动。让我们共同庆祝多元文化，建设更强大的社区！',
             'meet-h': '每周会议', 'meet-p1': '每周一午餐时间 | 244A 教室', 'meet-p2': '下一次会议：2026年6月5日',
@@ -1166,6 +1301,7 @@
             'yt-title': '探索我們的傳統', 'yt-sub': '觀看由我們社團獨家製作的春節傳統系列影片。',
             'sponsor-h': '賦能我們的使命', 'sponsor-p': '成為 APSC 背後的驅動力。您的贊助將幫助我們促進文化交流，舉辦包容性活動，並建立一個更強大、互助的學生社區。讓我們共同創造影響力。', 'sponsor-btn': '成為贊助商',
             'culture-h': '漢字美學之韻', 'culture-p1': '書法是筆墨與心靈的禪意共舞。', 'culture-p2': '每一筆一劃都承載著歷史。',
+            'clcp-tag': '社區影響力項目', 'clcp-title': '中文語言與文化課後項目', 'clcp-p': '自從 APSC 於去年接手以來，本項目在 Clarksburg 社區持續良好發展。我們將實用的語言學習與文化欣賞融入支持、互動且有趣的環境中；優秀的雙語成員共同合作，力求讓每一次課堂都更完善、更有幫助。', 'clcp-status': '本學期項目正在進行中', 'clcp-schedule-h': '每週課堂', 'clcp-schedule-p': '週四下午 3:30–4:30 · Snowden Farm Elementary School', 'clcp-community-h': '社區', 'clcp-community-p': '透過容易參與的文化學習服務 Clarksburg 社區。', 'clcp-team-value': '雙語團隊', 'clcp-team-h': '學生團隊', 'clcp-team-p': '我們的雙語成員互相合作，讓每堂課更互動、更實用。', 'clcp-holiday-h': '感恩節安排', 'clcp-holiday-p': '感恩節假期暫停課堂。', 'clcp-photo-alt': 'APSC 成員在2026年中文語言與文化項目中帶領兒童學習', 'clcp-photo-label': '克拉克斯堡 · 2026',
             'events-prev-h': '我們的活動', 'events-prev-p': '探索我們社區舉辦的豐富多彩的活動與工作坊。', 'events-link': '瀏覽所有 APSC 活動 →', 'loader-info': '正在準備您的體驗', 'clcp-tag': '中文語言與文化項目', 'clcp-title': 'Snowden Farm 小學本學期項目已圓滿結束', 'clcp-p1': '2026年6月4日，我們的中文語言與文化項目在 Snowden Farm 小學順利完成了一個意義深遠的學期。學生們一起探索中文、傳統藝術和文化交流。', 'clcp-p2': '明年我們期待重返 Snowden Farm 小學，並與 Wilson Wims 小學開啟新的篇章。敬請期待更多文化課程與慶典。', 'clcp-photo-alt': '中文語言與文化項目活動照片',
             'aanhpi-h': '慶祝亞太裔傳統月', 'aanhpi-p1': '五月是亞裔美國人、夏威夷原住民和太平洋島民（AANHPI）傳統月！加入我們，共同向 AANHPI 社區豐富的文化、歷史和貢獻致敬。', 'aanhpi-p2': '在整個月份裡，我們將舉辦一系列活動、工作坊和文化展示。請查看我們即將發佈的海報以了解詳細日程和特色活動。讓我們共同慶祝多元文化，建設更強大的社區！',
             'meet-h': '每週會議', 'meet-p1': '每週一午餐時間 | 244A 教室', 'meet-p2': '下一次會議：2026年6月5日',
@@ -1191,6 +1327,7 @@
             'yt-title': '우리의 전통', 'yt-sub': '우리 사회가 만든 설날 전통 시리즈 영상을 시청하세요.',
             'sponsor-h': '우리의 사명을 지원하세요', 'sponsor-p': 'APSC의 원동력이 되어주세요. 여러분의 후원은 문화 교류를 촉진하고, 포용적인 이벤트를 개최하며, 더 강력하고 지원적인 학생 커뮤니티를 구축하는 데 도움이 됩니다.', 'sponsor-btn': '후원하기',
             'culture-h': '한자의 미학', 'culture-p1': '서예는 먹과 영혼의 명상적인 춤입니다.', 'culture-p2': '모든 획에는 역사가 담겨 있습니다.',
+            'clcp-tag': '지역사회 참여 프로그램', 'clcp-title': '중국어 및 문화 방과후 프로그램', 'clcp-p': 'APSC가 작년에 프로그램을 이어받은 이후 클락스버그 지역사회에서 실용적인 언어 학습과 의미 있는 문화 감상을 바탕으로 꾸준히 성장하고 있습니다.', 'clcp-status': '이번 학기 진행 중', 'clcp-schedule-h': '매주 수업', 'clcp-schedule-p': '목요일 오후 3:30–4:30 · Snowden Farm Elementary School', 'clcp-community-h': '지역사회', 'clcp-community-p': '클락스버그 지역사회에 접근 가능한 문화 학습을 제공합니다.', 'clcp-team-value': '이중언어 팀', 'clcp-team-h': '학생 팀', 'clcp-team-p': '이중언어 학생들이 협력하여 모든 수업을 유용하고 즐겁게 만듭니다.', 'clcp-holiday-h': '추수감사절 안내', 'clcp-holiday-p': '추수감사절 연휴에는 수업이 없습니다.', 'clcp-photo-alt': '2026 중국어 및 문화 프로그램에서 아이들을 지도하는 APSC 학생들', 'clcp-photo-label': 'CLARKSBURG · 2026',
             'events-prev-h': '우리의 활동', 'events-prev-p': '우리 커뮤니티가 주최하는 활기찬 이벤트와 워크숍을 발견하세요.', 'events-link': '모든 APSC 이벤트 탐색 →',
             'aanhpi-h': 'AANHPI 유산의 달 축하', 'aanhpi-p1': '5월은 아시아계 미국인, 하와이 원주민, 태평양 섬 주민 유산의 달입니다!', 'aanhpi-p2': '한 달 동안 일련의 이벤트, 워크숍 및 문화 쇼케이스를 개최할 예정입니다.',
             'meet-h': '주간 모임', 'meet-p1': '매주 월요일 점심 | 244A 교실', 'meet-p2': '다음 모임: 2026년 6월 5일',
@@ -1216,6 +1353,7 @@
             'yt-title': '私たちの伝統', 'yt-sub': '旧正月の伝統に関する独占シリーズ動画を見てください。',
             'sponsor-h': '私たちの使命を支援してください', 'sponsor-p': 'APSCの原動力になってください。スポンサーシップは文化交流を促進し、学生コミュニティを強化します。', 'sponsor-btn': 'スポンサーになる',
             'culture-h': '漢字の美学', 'culture-p1': '書道は、墨と魂の瞑想的なダンスです。', 'culture-p2': 'すべてのストロークには歴史が込められています。',
+            'clcp-tag': '地域社会への貢献プログラム', 'clcp-title': '中国語・文化アフタースクールプログラム', 'clcp-p': 'APSCが昨年からこのプログラムを引き継いで以来、クラークスバーグ地域で実用的な語学学習と文化理解を通じて成長を続けています。', 'clcp-status': '今学期は実施中', 'clcp-schedule-h': '毎週の授業', 'clcp-schedule-p': '木曜日 午後3:30–4:30 · Snowden Farm Elementary School', 'clcp-community-h': '地域社会', 'clcp-community-p': 'クラークスバーグ地域に身近な文化学習を提供します。', 'clcp-team-value': 'バイリンガル', 'clcp-team-h': '学生チーム', 'clcp-team-p': 'バイリンガルメンバーが協力し、授業を楽しく有益にします。', 'clcp-holiday-h': '感謝祭のお知らせ', 'clcp-holiday-p': '感謝祭休暇中は授業を行いません。', 'clcp-photo-alt': '2026年の中国語・文化プログラムで子どもを指導するAPSCメンバー', 'clcp-photo-label': 'CLARKSBURG · 2026',
             'events-prev-h': '私たちの活動', 'events-prev-p': 'コミュニティが主催するイベントやワークショップを発見してください。', 'events-link': 'すべてのAPSCイベントを探索 →', 'loader-info': 'エクスペリエンスを準備中です', 'clcp-tag': '中国語言語と文化プログラム', 'clcp-title': 'Snowden Farm小学校の学期プログラムが終了しました', 'clcp-p1': '2026年6月4日、私たちの中国語言語と文化プログラムはSnowden Farm小学校で意味のある学期を無事に終えました。生徒たちは一緒に中国語、伝統芸術、コミュニティ学習を体験しました。', 'clcp-p2': '来年はSnowden Farm小学校に戻り、Wilson Wims小学校とともに新しい章を開くことを楽しみにしています。さらなる文化レッスンとお祝いをお楽しみに。', 'clcp-photo-alt': '中国語言語と文化プログラムの活動写真',
             'aanhpi-h': 'AANHPI遺産月を祝う', 'aanhpi-p1': '5月はアジア系アメリカ人、ハワイ先住民、太平洋諸島民の遺産月です！', 'aanhpi-p2': '1か月を通して、イベント、ワークショップ、文化ショーケースを開催します。',
             'meet-h': '週間集会', 'meet-p1': '毎週月曜日の昼食時 | 244A教室', 'meet-p2': '次回の会議：2026年6月5日',
@@ -1241,6 +1379,7 @@
             'yt-title': 'Nuestras Tradiciones', 'yt-sub': 'Mira nuestra serie exclusiva sobre las tradiciones del Año Nuevo Lunar.',
             'sponsor-h': 'Empodera Nuestra Misión', 'sponsor-p': 'Sé una fuerza impulsora detrás de APSC. Tu patrocinio fomenta el intercambio cultural y construye comunidad.', 'sponsor-btn': 'Conviértete en Patrocinador',
             'culture-h': 'La Estética de Hanzi', 'culture-p1': 'La caligrafía es una danza meditativa de tinta y alma.', 'culture-p2': 'Cada trazo lleva historia.',
+            'clcp-tag': 'Programa de Impacto Comunitario', 'clcp-title': 'Programa Extraescolar de Lengua y Cultura China', 'clcp-p': 'Desde que APSC asumió el programa el año pasado, continúa creciendo en Clarksburg mediante el aprendizaje práctico del idioma y la apreciación cultural significativa.', 'clcp-status': 'Este semestre está en curso', 'clcp-schedule-h': 'Clases semanales', 'clcp-schedule-p': 'Jueves · 3:30–4:30 PM · Snowden Farm Elementary School', 'clcp-community-h': 'Comunidad', 'clcp-community-p': 'Brindamos aprendizaje cultural accesible a la comunidad de Clarksburg.', 'clcp-team-value': 'Bilingüe', 'clcp-team-h': 'Equipo estudiantil', 'clcp-team-p': 'Nuestros miembros bilingües colaboran para hacer cada clase útil y atractiva.', 'clcp-holiday-h': 'Aviso de Acción de Gracias', 'clcp-holiday-p': 'No habrá clase durante las vacaciones de Acción de Gracias.', 'clcp-photo-alt': 'Estudiantes de APSC enseñando a niños en el programa de 2026', 'clcp-photo-label': 'CLARKSBURG · 2026',
             'events-prev-h': 'Nuestras Actividades', 'events-prev-p': 'Descubre los vibrantes eventos y talleres organizados por nuestra comunidad.', 'events-link': 'Explora todos los Eventos de APSC →', 'loader-info': 'Preparando tu experiencia', 'clcp-tag': 'Programa de Lengua y Cultura China', 'clcp-title': 'Programa del semestre en Snowden Farm Elementary finalizado', 'clcp-p1': 'El 4 de junio de 2026, nuestro programa de lengua y cultura china concluyó un semestre significativo en Snowden Farm Elementary School. Los estudiantes exploraron mandarín, artes tradicionales y aprendizaje comunitario juntos.', 'clcp-p2': 'El próximo año esperamos regresar a Snowden Farm Elementary School y comenzar un nuevo capítulo en Wilson Wims Elementary School. Mantente atento a más lecciones culturales y celebraciones.', 'clcp-photo-alt': 'Foto de actividades del Programa de Lengua y Cultura China',
             'aanhpi-h': 'Celebra el Mes del Patrimonio AANHPI', 'aanhpi-p1': '¡Mayo es el Mes del Patrimonio AANHPI!', 'aanhpi-p2': 'Estaremos organizando eventos, talleres y exhibiciones culturales durante todo el mes.',
             'meet-h': 'REUNIÓN SEMANAL', 'meet-p1': 'Lunes @ Almuerzo | Sala 244A', 'meet-p2': 'Próxima Reunión: 5 de junio de 2026',
@@ -1266,6 +1405,7 @@
             'yt-title': 'Nos Traditions', 'yt-sub': 'Regardez notre série exclusive sur les traditions du Nouvel An Lunaire.',
             'sponsor-h': 'Soutenez Notre Mission', 'sponsor-p': 'Devenez une force motrice derrière APSC. Votre parrainage favorise les échanges culturels et renforce notre communauté.', 'sponsor-btn': 'Devenir Parrain',
             'culture-h': 'L\'Esthétique de Hanzi', 'culture-p1': 'La calligraphie est une danse méditative d\'encre et d\'âme.', 'culture-p2': 'Chaque trait porte l\'histoire.',
+            'clcp-tag': 'Programme à impact communautaire', 'clcp-title': 'Programme périscolaire de langue et culture chinoises', 'clcp-p': 'Depuis qu\'APSC a repris le programme l\'année dernière, celui-ci continue de se développer à Clarksburg grâce à l\'apprentissage pratique de la langue et à une véritable découverte culturelle.', 'clcp-status': 'Programme en cours ce semestre', 'clcp-schedule-h': 'Cours hebdomadaires', 'clcp-schedule-p': 'Jeudi · 15 h 30–16 h 30 · Snowden Farm Elementary School', 'clcp-community-h': 'Communauté', 'clcp-community-p': 'Nous proposons un apprentissage culturel accessible à la communauté de Clarksburg.', 'clcp-team-value': 'Bilingue', 'clcp-team-h': 'Équipe étudiant', 'clcp-team-p': 'Nos membres bilingues collaborent pour rendre chaque cours utile et dynamique.', 'clcp-holiday-h': 'Avis pour Thanksgiving', 'clcp-holiday-p': 'Aucun cours n\'aura lieu pendant les vacances de Thanksgiving.', 'clcp-photo-alt': 'Membres d\'APSC enseignant aux enfants dans le programme de 2026', 'clcp-photo-label': 'CLARKSBURG · 2026',
             'events-prev-h': 'Nos Activités', 'events-prev-p': 'Découvrez les événements et ateliers organisés par notre communauté.', 'events-link': 'Explorez tous les Événements APSC →', 'loader-info': 'Préparation de votre expérience', 'clcp-tag': 'Programme de Langue et Culture Chinoise', 'clcp-title': 'Programme du semestre à Snowden Farm Elementary terminé', 'clcp-p1': 'Le 4 juin 2026, notre programme de langue et culture chinoise a conclu un semestre significatif à Snowden Farm Elementary School. Les élèves ont exploré le mandarin, les arts traditionnels et l’apprentissage communautaire ensemble.', 'clcp-p2': 'L’année prochaine, nous avons hâte de revenir à Snowden Farm Elementary School et d’ouvrir un nouveau chapitre à Wilson Wims Elementary School. Restez à l’écoute pour plus de leçons culturelles et de célébrations.', 'clcp-photo-alt': 'Photo des activités du programme de langue et culture chinoise',
             'aanhpi-h': 'Célébrez le Mois du Patrimoine AANHPI', 'aanhpi-p1': 'Mai est le Mois du Patrimoine AANHPI !', 'aanhpi-p2': 'Nous organisons des événements, ateliers et expositions culturelles tout au long du mois.',
             'meet-h': 'RASSEMBLEMENT HEBDOMADAIRE', 'meet-p1': 'Lundis @ Déjeuner | Salle 244A', 'meet-p2': 'Prochaine réunion : 5 juin 2026',
@@ -1312,6 +1452,10 @@
                     el.innerText = i18n[lang][key];
                 }
             }
+        });
+        document.querySelectorAll('[data-key-alt]').forEach(el => {
+            const key = el.getAttribute('data-key-alt');
+            if (i18n[lang] && i18n[lang][key]) el.alt = i18n[lang][key];
         });
         updateSignIn(lang);
     }

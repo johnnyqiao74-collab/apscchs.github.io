@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASP 2026 | APSC Chinese Language & Culture Program</title>
+    <meta name="description" content="Read about APSC's Chinese Language and Culture After-School Program serving the Clarksburg community at Snowden Farm Elementary School.">
+    <link rel="canonical" href="https://apscchs.org/eventh.html">
+    <script src="header.js" defer></script>
+    <link rel="icon" type="image/png" href="unnamed.png?v=20260928">
+    <link rel="apple-touch-icon" href="unnamed.png?v=20260928">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-blue: #0056D2;
+            --text-main: #1d1d1f;
+            --text-sub: #6e6e73;
+            --bg-body: #ffffff;
+            --border-color: #f5f5f7;
+            --transition: all 0.35s ease;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Inter", -apple-system, sans-serif;
+            color: var(--text-main);
+            background: var(--bg-body);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        .lang-switcher {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .lang-btn {
+            border: 0;
+            background: none;
+            color: var(--text-sub);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+        }
+        .lang-btn.active { color: var(--brand-blue); }
+        .portal-notice {
+            padding: 10px 20px;
+            text-align: center;
+            background: rgba(0,86,210,0.05);
+            border-bottom: 1px solid rgba(0,86,210,0.08);
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .portal-notice a { color: var(--brand-blue); margin-left: 8px; }
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .nav-container {
+            max-width: 1180px;
+            min-height: 68px;
+            margin: 0 auto;
+            padding: 10px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-brand-link img { height: 44px; }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .nav-links a:hover { color: var(--brand-blue); }
+        .wrapper {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 50px 40px 100px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 36px;
+            color: var(--brand-blue);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .event-header {
+            max-width: 820px;
+            margin: 0 auto 38px;
+            text-align: center;
+        }
+        .event-category {
+            display: inline-block;
+            margin-bottom: 14px;
+            color: var(--brand-blue);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+        .event-main-title {
+            font-size: clamp(2.4rem, 5vw, 4.4rem);
+            line-height: 1.03;
+            letter-spacing: -0.055em;
+            margin-bottom: 16px;
+        }
+        .event-meta {
+            color: var(--text-sub);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .event-hero-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            margin-bottom: 62px;
+            border-radius: 28px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 24px 55px rgba(19,52,86,0.13);
+        }
+        .event-hero-image img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+        .event-hero-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 58%, rgba(8,31,55,0.38));
+        }
+        .event-article {
+            max-width: 780px;
+            margin: 0 auto;
+            color: #555;
+            font-family: "Georgia", "Times New Roman", serif;
+            font-size: 1.16rem;
+            line-height: 1.9;
+        }
+        .event-article h2 {
+            margin: 58px 0 18px;
+            color: var(--text-main);
+            font-family: "Inter", sans-serif;
+            font-size: 2rem;
+            letter-spacing: -0.035em;
+        }
+        .event-article p { margin-bottom: 24px; }
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 36px 0;
+        }
+        .impact-card {
+            padding: 22px 18px;
+            border: 1px solid rgba(0,86,210,0.10);
+            border-radius: 18px;
+            background: #f8fbff;
+        }
+        .impact-card strong {
+            display: block;
+            color: var(--brand-blue);
+            font-family: "Inter", sans-serif;
+            font-size: 1.45rem;
+            line-height: 1.15;
+            margin-bottom: 6px;
+        }
+        .impact-card span {
+            color: var(--text-sub);
+            font-family: "Inter", sans-serif;
+            font-size: 0.85rem;
+            line-height: 1.45;
+        }
+        .notice-box {
+            margin-top: 32px;
+            padding: 20px 24px;
+            border-left: 4px solid #22a66f;
+            border-radius: 12px;
+            background: #effaf5;
+            color: #23543a;
+            font-family: "Inter", sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        footer {
+            padding: 55px 20px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            background: #fbfbfd;
+        }
+        .social-icons { display: flex; justify-content: center; gap: 24px; margin-bottom: 22px; }
+        .social-icons img { width: 24px; height: 24px; filter: grayscale(1); opacity: 0.55; }
+        .footer-text { color: #888; font-size: 10px; letter-spacing: 0.04em; }
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .wrapper { padding: 38px 20px 70px; }
+            .event-header { margin-bottom: 28px; }
+            .event-hero-image { border-radius: 20px; margin-bottom: 44px; }
+            .impact-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="lang-switcher">
+        <button class="lang-btn active" onclick="updateLang('en')">ENGLISH</button>
+        <button class="lang-btn" onclick="updateLang('zh-hans')">简体中文</button>
+        <button class="lang-btn" onclick="updateLang('zh-hant')">繁體中文</button>
+        <button class="lang-btn" onclick="updateLang('ko')">한국어</button>
+        <button class="lang-btn" onclick="updateLang('ja')">日本語</button>
+        <button class="lang-btn" onclick="updateLang('es')">ESPAÑOL</button>
+        <button class="lang-btn" onclick="updateLang('fr')">FRANÇAIS</button>
+    </div>
+    <div class="portal-notice">
+        <span data-key="portal-text">My APSC Portal is officially live.</span>
+        <a href="https://apscchs.org/app" target="_blank" rel="noopener" data-key="portal-link">Sign in</a>
+    </div>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand-link"><img src="APSC_LOGO.png" alt="APSC Logo"></a>
+            <ul class="nav-links">
+                <li><a href="index.html" data-key="nav-home">Home</a></li>
+                <li><a href="about.html" data-key="nav-about">About</a></li>
+                <li><a href="events.html" data-key="nav-events">Events</a></li>
+                <li><a href="contact.html" data-key="nav-contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="wrapper">
+        <a href="events.html" class="back-link" data-key="back">← Back to Events</a>
+        <article>
+            <header class="event-header">
+                <span class="event-category" data-key="category">Community Impact &amp; Education</span>
+                <h1 class="event-main-title" data-key="title">Chinese Language &amp; Culture After-School Program</h1>
+                <p class="event-meta" data-key="meta">Clarksburg, Maryland · 2026</p>
+            </header>
+
+            <div class="event-hero-image">
+                <img src="CASP_2026.JPEG" alt="Students participating in the 2026 Chinese Language and Culture Program" data-key-alt="photo-alt">
+            </div>
+
+            <div class="event-article">
+                <h2 data-key="h1">Growing a Community Through Language</h2>
+                <p data-key="p1">Since APSC took over the Chinese Language and Culture after-school program last year, the project has continued to grow across the Clarksburg community. The program focuses on practical Mandarin learning and meaningful cultural appreciation in a setting that is supportive, interactive, and enjoyable.</p>
+
+                <div class="impact-grid">
+                    <div class="impact-card">
+                        <strong data-key="impact1">Clarksburg</strong>
+                        <span data-key="impact1sub">Community-focused cultural learning</span>
+                    </div>
+                    <div class="impact-card">
+                        <strong data-key="impact2">Bilingual</strong>
+                        <span data-key="impact2sub">Student leaders working together</span>
+                    </div>
+                    <div class="impact-card">
+                        <strong data-key="impact3">Weekly</strong>
+                        <span data-key="impact3sub">Consistent, engaging classroom time</span>
+                    </div>
+                </div>
+
+                <h2 data-key="h2">A Supportive Learning Environment</h2>
+                <p data-key="p2">Our bilingual APSC members collaborate to make every lesson useful and approachable. Students explore language through conversation, cultural activities, and shared experiences, while members continuously refine each class to make it clearer, friendlier, and more meaningful.</p>
+
+                <div class="notice-box">
+                    <strong data-key="schedule">Thursday · 3:30–4:30 PM</strong><br>
+                    <span data-key="location">Snowden Farm Elementary School</span><br>
+                    <span data-key="holiday">No class during the Thanksgiving holiday.</span>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="social-icons">
+            <a href="https://www.instagram.com/cburg_apsc/" target="_blank"><img src="instagram_icon.png" alt="Instagram"></a>
+            <a href="https://www.tiktok.com/@asian.peer.support.club" target="_blank"><img src="tiktok_icon.png" alt="TikTok"></a>
+            <a href="https://youtube.com/@asianpeersupportclub" target="_blank"><img src="youtube_icon.png" alt="YouTube"></a>
+            <a href="https://www.facebook.com/share/1JPeJSg5Lu/" target="_blank"><img src="facebook_icon.png" alt="Facebook"></a>
+        </div>
+        <p class="footer-text">© 2026 ASIAN PEER SUPPORT CLUB | CLARKSBURG HIGH SCHOOL</p>
+    </footer>
+
+    <script>
+        const i18n = {
+            en: {
+                "portal-text": "My APSC Portal is officially live.", "portal-link": "Sign in",
+                "nav-home": "Home", "nav-about": "About", "nav-events": "Events", "nav-contact": "Contact",
+                "back": "← Back to Events", "category": "Community Impact & Education",
+                "title": "Chinese Language & Culture After-School Program", "meta": "Clarksburg, Maryland · 2026",
+                "h1": "Growing a Community Through Language",
+                "p1": "Since APSC took over the Chinese Language and Culture after-school program last year, the project has continued to grow across the Clarksburg community. The program focuses on practical Mandarin learning and meaningful cultural appreciation in a setting that is supportive, interactive, and enjoyable.",
+                "impact1": "Clarksburg", "impact1sub": "Community-focused cultural learning",
+                "impact2": "Bilingual", "impact2sub": "Student leaders working together",
+                "impact3": "Weekly", "impact3sub": "Consistent, engaging classroom time",
+                "h2": "A Supportive Learning Environment",
+                "p2": "Our bilingual APSC members collaborate to make every lesson useful and approachable. Students explore language through conversation, cultural activities, and shared experiences, while members continuously refine each class to make it clearer, friendlier, and more meaningful.",
+                "schedule": "Thursday · 3:30–4:30 PM", "location": "Snowden Farm Elementary School",
+                "holiday": "No class during the Thanksgiving holiday.", "photo-alt": "Students participating in the 2026 Chinese Language and Culture Program"
+            },
+            "zh-hans": {
+                "portal-text": "我的 APSC Portal 已正式上线。", "portal-link": "登录",
+                "nav-home": "首页", "nav-about": "关于我们", "nav-events": "活动展示", "nav-contact": "联系我们",
+                "back": "← 返回活动列表", "category": "社区影响与教育",
+                "title": "中文语言与文化课后项目", "meta": "马里兰州克拉克斯堡 · 2026",
+                "h1": "通过语言共同成长", "p1": "自从 APSC 于去年接手中文语言与文化课后项目以来，本项目在克拉克斯堡社区持续发展。项目注重实用的中文学习与有意义的文化欣赏，营造支持、互动且有趣的课堂环境。",
+                "impact1": "克拉克斯堡", "impact1sub": "面向社区的文化学习",
+                "impact2": "双语团队", "impact2sub": "学生负责人协作带领",
+                "impact3": "每周课堂", "impact3sub": "稳定且充满互动的学习时间",
+                "h2": "支持性的学习环境",
+                "p2": "我们的双语 APSC 成员共同合作，让每堂课更实用、更易参与。学生通过交流、文化活动和共同体验探索语言；成员们也不断完善课堂，使学习更加清晰、友好和有意义。",
+                "schedule": "周四 · 下午 3:30–4:30", "location": "Snowden Farm Elementary School",
+                "holiday": "感恩节假期暂停课堂。", "photo-alt": "学生参与2026年中文语言与文化项目课堂活动"
+            },
+            "zh-hant": {
+                "portal-text": "我的 APSC Portal 已正式上線。", "portal-link": "登入",
+                "nav-home": "首頁", "nav-about": "關於我們", "nav-events": "活動展示", "nav-contact": "聯繫我們",
+                "back": "← 返回活動列表", "category": "社區影響與教育",
+                "title": "中文語言與文化課後項目", "meta": "馬里蘭州克拉克斯堡 · 2026",
+                "h1": "透過語言共同成長", "p1": "自從 APSC 於去年接手中文語言與文化課後項目以來，本項目在克拉克斯堡社區持續發展。項目注重實用的中文學習與有意義的文化欣賞，營造支持、互動且有趣的課堂環境。",
+                "impact1": "克拉克斯堡", "impact1sub": "面向社區的文化學習",
+                "impact2": "雙語團隊", "impact2sub": "學生負責人協作帶領",
+                "impact3": "每週課堂", "impact3sub": "穩定且充滿互動的學習時間",
+                "h2": "支持性的學習環境",
+                "p2": "我們的雙語 APSC 成員共同合作，讓每堂課更實用、更易參與。學生透過交流、文化活動和共同體驗探索語言；成員們也持續完善課堂，使學習更加清晰、友好和有意義。",
+                "schedule": "週四 · 下午 3:30–4:30", "location": "Snowden Farm Elementary School",
+                "holiday": "感恩節假期暫停課堂。", "photo-alt": "學生參與2026年中文語言與文化項目課堂活動"
+            },
+            ko: {
+                "portal-text": "내 APSC 포털이 공식적으로 시작되었습니다.", "portal-link": "로그인",
+                "nav-home": "홈", "nav-about": "소개", "nav-events": "이벤트", "nav-contact": "문의",
+                "back": "← 이벤트 목록으로", "category": "지역사회 영향 및 교육",
+                "title": "중국어 및 문화 방과후 프로그램", "meta": "메릴랜드주 클락스버그 · 2026",
+                "h1": "언어를 통한 지역사회 성장",
+                "p1": "APSC가 작년에 중국어 및 문화 방과후 프로그램을 이어받은 이후, 이 프로젝트는 클락스버그 지역사회에서 계속 성장해 왔습니다. 이 프로그램은 실용적인 중국어 학습과 의미 있는 문화 감상을 중심으로, 지지적이고 상호작용적이며 즐거운 환경을 제공합니다.",
+                "impact1": "클락스버그", "impact1sub": "지역사회 중심 문화 학습",
+                "impact2": "이중언어", "impact2sub": "학생 리더들이 협력",
+                "impact3": "매주", "impact3sub": "일관되고 즐거운 수업",
+                "h2": "지지적인 학습 환경",
+                "p2": "이중언어 APSC 학생들이 협력하여 모든 수업을 실용적이고 친근하게 만들고 있습니다. 학생들은 대화, 문화 활동, 공동 경험을 통해 언어를 배우며, 회원들은 수업을 더 명확하고 의미 있게 개선하고 있습니다.",
+                "schedule": "목요일 · 오후 3:30–4:30", "location": "Snowden Farm Elementary School",
+                "holiday": "추수감사절 연휴에는 수업이 없습니다.", "photo-alt": "2026년 중국어 및 문화 프로그램에 참여하는 학생들"
+            },
+            ja: {
+                "portal-text": "APSCポータルが正式に公開されました。", "portal-link": "ログイン",
+                "nav-home": "ホーム", "nav-about": "概要", "nav-events": "イベント", "nav-contact": "お問い合わせ",
+                "back": "← イベント一覧へ", "category": "地域社会への貢献と教育",
+                "title": "中国語・文化アフタースクールプログラム", "meta": "メリーランド州クラークスバーグ · 2026",
+                "h1": "言語を通じて地域社会を育む",
+                "p1": "APSCが昨年この中国語・文化アフタースクールプログラムを引き継いで以来、クラークスバーグ地域で成長を続けています。実用的な中国語学習と文化理解を重視し、支援的で対話的かつ楽しい環境を提供します。",
+                "impact1": "クラークスバーグ", "impact1sub": "地域に根ざした文化学習",
+                "impact2": "バイリンガル", "impact2sub": "学生リーダーが協力",
+                "impact3": "毎週", "impact3sub": "継続的で魅力的な授業",
+                "h2": "支援的な学習環境",
+                "p2": "バイリンガルのAPSCメンバーが協力し、すべての授業を実用的で親しみやすいものにしています。会話、文化活動、共有体験を通して学び、授業をより明確で温かく有意義なものに改善しています。",
+                "schedule": "木曜日 · 午後3:30–4:30", "location": "Snowden Farm Elementary School",
+                "holiday": "感謝祭休暇中は授業を行いません。", "photo-alt": "2026年の中国語・文化プログラムに参加する学生"
+            },
+            es: {
+                "portal-text": "El portal de APSC ya está oficialmente disponible.", "portal-link": "Iniciar sesión",
+                "nav-home": "Inicio", "nav-about": "Nosotros", "nav-events": "Eventos", "nav-contact": "Contacto",
+                "back": "← Volver a Eventos", "category": "Impacto Comunitario y Educación",
+                "title": "Programa Extraescolar de Lengua y Cultura China", "meta": "Clarksburg, Maryland · 2026",
+                "h1": "Cultivando la Comunidad a través del Idioma",
+                "p1": "Desde que APSC asumió el programa extraescolar de lengua y cultura china el año pasado, el proyecto ha seguido creciendo en la comunidad de Clarksburg. Se centra en el aprendizaje práctico del mandarín y la apreciación cultural en un entorno solidario, interactivo y agradable.",
+                "impact1": "Clarksburg", "impact1sub": "Aprendizaje cultural comunitario",
+                "impact2": "Bilingüe", "impact2sub": "Estudiantes líderes colaborando",
+                "impact3": "Semanal", "impact3sub": "Clases constantes y atractivas",
+                "h2": "Un Entorno de Aprendizaje Solidario",
+                "p2": "Nuestros miembros bilingües de APSC colaboran para que cada clase sea útil y accesible. Los estudiantes exploran el idioma mediante conversaciones, actividades culturales y experiencias compartidas, mientras el equipo mejora continuamente cada clase.",
+                "schedule": "Jueves · 3:30–4:30 PM", "location": "Snowden Farm Elementary School",
+                "holiday": "No habrá clase durante las vacaciones de Acción de Gracias.", "photo-alt": "Estudiantes participando en el programa de Lengua y Cultura China de 2026"
+            },
+            fr: {
+                "portal-text": "Le portail APSC est officiellement en ligne.", "portal-link": "Se connecter",
+                "nav-home": "Accueil", "nav-about": "À propos", "nav-events": "Événements", "nav-contact": "Contact",
+                "back": "← Retour aux événements", "category": "Impact communautaire et éducation",
+                "title": "Programme périscolaire de langue et culture chinoises", "meta": "Clarksburg, Maryland · 2026",
+                "h1": "Faire grandir la communauté grâce à la langue",
+                "p1": "Depuis qu’APSC a repris le programme périscolaire de langue et culture chinoises l’année dernière, le projet continue de se développer dans la communauté de Clarksburg. Il met l’accent sur l’apprentissage pratique du mandarin et la découverte culturelle dans un environnement solidaire, interactif et agréable.",
+                "impact1": "Clarksburg", "impact1sub": "Apprentissage culturel communautaire",
+                "impact2": "Bilingue", "impact2sub": "Étudiants responsables collaborant",
+                "impact3": "Hebdomadaire", "impact3sub": "Cours réguliers et dynamiques",
+                "h2": "Un environnement d’apprentissage bienveillant",
+                "p2": "Nos membres bilingues d’APSC collaborent pour rendre chaque cours utile et accessible. Les élèves découvrent la langue par la conversation, les activités culturelles et les expériences partagées, tandis que l’équipe améliore constamment chaque séance.",
+                "schedule": "Jeudi · 15 h 30–16 h 30", "location": "Snowden Farm Elementary School",
+                "holiday": "Aucun cours pendant les vacances de Thanksgiving.", "photo-alt": "Étudiants participant au programme de langue et culture chinoises 2026"
+            }
+        };
+        function updateLang(lang) {
+            sessionStorage.setItem("selectedLang", lang);
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.getAttribute("onclick").includes("'" + lang + "'"));
+            });
+            document.querySelectorAll("[data-key]").forEach(el => {
+                const value = i18n[lang]?.[el.dataset.key];
+                if (value) el.textContent = value;
+            });
+            document.querySelectorAll("[data-key-alt]").forEach(el => {
+                const value = i18n[lang]?.[el.dataset.keyAlt];
+                if (value) el.alt = value;
+            });
+        }
+        window.addEventListener("DOMContentLoaded", () => {
+            updateLang(sessionStorage.getItem("selectedLang") || "en");
+        });
+    </script>
+</body>
+</html>
