@@ -11,6 +11,7 @@
     <link rel="icon" type="image/png" href="unnamed.png?v=20260928">
     <link rel="apple-touch-icon" href="unnamed.png?v=20260928">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     <style>
         :root {
             --brand-blue: #0056D2;
@@ -420,7 +421,7 @@
         <div class="guidance-modal">
             <div class="guidance-header">
                 <h2 data-key="guidance-title">Support Guidance Cards</h2>
-                <button class="guidance-close" id="guidanceClose" aria-label="Close guidance overlay">✕</button>
+                <button class="guidance-close" id="guidanceClose" aria-label="Close guidance overlay"><i data-lucide="x" aria-hidden="true"></i></button>
             </div>
             <div class="guidance-body">
                 <p data-key="guidance-intro" style="margin-bottom: 15px; color: #666;">Please choose a card below to explore quick suggestions and support pathways first. If immediate help is needed, use the crisis contacts below.</p>
@@ -951,6 +952,7 @@
         window.addEventListener('DOMContentLoaded', () => {
             const savedLang = sessionStorage.getItem('selectedLang') || 'en';
             updateLang(savedLang);
+            if (window.lucide) lucide.createIcons();
         });
     </script>
 </body>

@@ -10,6 +10,7 @@
     <link rel="apple-touch-icon" href="unnamed.png?v=20260928">
     <link rel="stylesheet" href="header.css">
     <script src="header.js" defer></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     <style>
         :root {
             --bg: #f0f4f8;
@@ -162,7 +163,7 @@
                     <strong>Examples:</strong>
                     <ul id="f-sentences"></ul>
                 </div>
-                <button class="btn-action" style="margin-top:20px;" onclick="nextFlashcard()">Next Word ➡</button>
+                <button class="btn-action" style="margin-top:20px;" onclick="nextFlashcard()">Next Word <i data-lucide="arrow-right" aria-hidden="true"></i></button>
             </div>
         </div>
 
@@ -185,7 +186,7 @@
             <div class="mcq-word" id="m-word">Word</div>
             <div id="m-options"></div>
             <div class="controls" style="justify-content: flex-end;">
-                <button class="btn-action" onclick="nextMCQ()">Next ➡</button>
+                <button class="btn-action" onclick="nextMCQ()">Next <i data-lucide="arrow-right" aria-hidden="true"></i></button>
             </div>
             <div id="m-feedback" class="feedback"></div>
         </div>
@@ -2686,12 +2687,14 @@
             const feedback = document.getElementById('s-feedback');
 
             if (input === correctWord) {
-                feedback.innerText = "Correct! ✅";
+                feedback.innerHTML = 'Correct! <i data-lucide="circle-check" aria-hidden="true"></i>';
                 feedback.style.color = "var(--success)";
+                if (window.lucide) lucide.createIcons();
                 setTimeout(nextSpelling, 1000);
             } else {
-                feedback.innerHTML = `Incorrect ❌. The word is <strong>${vocabData[currentIndex].word}</strong>`;
+                feedback.innerHTML = `Incorrect <i data-lucide="circle-x" aria-hidden="true"></i>. The word is <strong>${vocabData[currentIndex].word}</strong>`;
                 feedback.style.color = "var(--accent)";
+                if (window.lucide) lucide.createIcons();
                 vocabData[currentIndex].failed = true; // Mark as failed
                 updateReviewCount();
             }
@@ -2744,13 +2747,15 @@
             const feedback = document.getElementById('m-feedback');
             if (isCorrect) {
                 btn.classList.add('correct');
-                feedback.innerText = "Correct! ✅";
+                feedback.innerHTML = 'Correct! <i data-lucide="circle-check" aria-hidden="true"></i>';
                 feedback.style.color = "var(--success)";
+                if (window.lucide) lucide.createIcons();
                 setTimeout(nextMCQ, 1000);
             } else {
                 btn.classList.add('wrong');
-                feedback.innerText = `Incorrect ❌. Correct answer: ${correctCn}`;
+                feedback.innerHTML = `Incorrect <i data-lucide="circle-x" aria-hidden="true"></i>. Correct answer: ${correctCn}`;
                 feedback.style.color = "var(--accent)";
+                if (window.lucide) lucide.createIcons();
                 vocabData[currentIndex].failed = true;
                 updateReviewCount();
             }
@@ -2787,6 +2792,7 @@
         // Initialize
         loadFlashcard();
         updateReviewCount();
+        if (window.lucide) lucide.createIcons();
     </script>
 </body>
 </html>

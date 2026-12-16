@@ -11,6 +11,7 @@
     <link rel="icon" type="image/png" href="unnamed.png?v=20260928">
     <link rel="apple-touch-icon" href="unnamed.png?v=20260928">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     
     <style>
         :root {
@@ -343,14 +344,14 @@
                     
                     <div class="contact-methods-grid">
                         <div style="text-align: center; padding: 30px; background: #fbfbfd; border-radius: 20px; border: 1px solid var(--border-color);">
-                            <div style="font-size: 3rem; margin-bottom: 20px;">📧</div>
+                            <i data-lucide="mail" aria-hidden="true" style="width: 48px; height: 48px; margin-bottom: 20px;"></i>
                             <h4 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 15px; color: var(--text-main);" data-key="email-title-direct">Email Us</h4>
                             <p style="color: var(--text-sub); margin-bottom: 15px;" data-key="email-desc-direct">Send us an email for general inquiries, partnership opportunities, or to schedule a meeting.</p>
                             <a href="mailto:apscchs.1@gmail.com" style="color: var(--brand-blue); font-weight: 600; text-decoration: none;" data-key="email-link">apscchs.1@gmail.com</a>
                         </div>
                         
                         <div style="text-align: center; padding: 30px; background: #fbfbfd; border-radius: 20px; border: 1px solid var(--border-color);">
-                            <div style="font-size: 3rem; margin-bottom: 20px;">📱</div>
+                            <i data-lucide="smartphone" aria-hidden="true" style="width: 48px; height: 48px; margin-bottom: 20px;"></i>
                             <h4 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 15px; color: var(--text-main);" data-key="social-title-direct">Social Media</h4>
                             <p style="color: var(--text-sub); margin-bottom: 15px;" data-key="social-desc-direct">Follow us for updates, event announcements, and community discussions.</p>
                             <div style="display: flex; justify-content: center; gap: 15px;">
@@ -362,7 +363,7 @@
                         </div>
                         
                         <div style="text-align: center; padding: 30px; background: #fbfbfd; border-radius: 20px; border: 1px solid var(--border-color);">
-                            <div style="font-size: 3rem; margin-bottom: 20px;">📅</div>
+                            <i data-lucide="calendar-days" aria-hidden="true" style="width: 48px; height: 48px; margin-bottom: 20px;"></i>
                             <h4 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 15px; color: var(--text-main);" data-key="meeting-title-direct">In-Person Meetings</h4>
                             <p style="color: var(--text-sub); margin-bottom: 15px;" data-key="meeting-desc-direct">We hold regular club meetings and are happy to schedule one-on-one sessions.</p>
                             <a href="events.html" style="color: var(--brand-blue); font-weight: 600; text-decoration: none;" data-key="meeting-link">View Events</a>
@@ -834,6 +835,8 @@
                 submitBtn.textContent = 'Schedule Appointment';
             });
         });
+
+        if (window.lucide) lucide.createIcons();
     </script>
 </body>
 </html> 
