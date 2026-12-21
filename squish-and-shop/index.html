@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fbf8ef">
+    <title>Squish &amp; Shop | APSC</title>
+    <meta name="description" content="Come shop trendy squishy toys and cute keychains at the APSC Squish & Shop fundraiser, January 19-21, 2027.">
+    <link rel="canonical" href="https://apscchs.org/squish-and-shop">
+    <link rel="icon" type="image/png" href="../unnamed.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&family=Satisfy&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --cream: #fbf8ef;
+            --paper: #fffdf8;
+            --navy: #304058;
+            --navy-soft: #526179;
+            --gold: #c29a45;
+            --gold-light: #ead9aa;
+            --pink: #f6dce0;
+            --sky: #dcecf2;
+            --peach: #f7e1d1;
+            --mint: #e0eee2;
+            --ink-muted: #777a7b;
+            --shadow: 0 16px 38px rgba(48, 64, 88, .09);
+        }
+
+        * { box-sizing: border-box; }
+        html { min-width: 320px; background: var(--cream); }
+        body {
+            margin: 0;
+            padding-bottom: 82px;
+            color: var(--navy);
+            background:
+                radial-gradient(ellipse at 3% 15%, rgba(246, 220, 224, .52), transparent 25rem),
+                radial-gradient(ellipse at 98% 38%, rgba(220, 236, 242, .55), transparent 27rem),
+                var(--cream);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page-shell { width: min(100% - 32px, 1040px); margin: 0 auto; }
+        .masthead { padding: 28px 0 0; text-align: center; }
+        .logo { display: block; width: min(210px, 58vw); height: auto; margin: 0 auto; }
+        .presents {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 12px auto 0;
+            color: var(--gold);
+            font-size: .66rem;
+            font-weight: 700;
+            letter-spacing: .22em;
+        }
+        .presents::before, .presents::after { width: 30px; height: 1px; background: var(--gold-light); content: ''; }
+
+        .hero { position: relative; padding: 26px 0 16px; text-align: center; }
+        .hero::before, .hero::after {
+            position: absolute;
+            z-index: -1;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            content: '';
+            filter: blur(1px);
+        }
+        .hero::before { top: 44px; left: 3%; background: rgba(247, 225, 209, .8); }
+        .hero::after { top: 12px; right: 4%; width: 76px; height: 76px; background: rgba(224, 238, 226, .9); }
+        .eyebrow { margin: 0 0 2px; color: var(--gold); font-size: .69rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+        h1 {
+            margin: 0;
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: clamp(3rem, 11vw, 5.25rem);
+            font-weight: 400;
+            line-height: 1.08;
+        }
+        .ampersand { color: var(--gold); font-style: italic; }
+        .tagline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 14px 0 0;
+            padding: 7px 15px;
+            border: 1px solid rgba(194, 154, 69, .36);
+            border-radius: 999px;
+            background: rgba(255, 253, 248, .82);
+            color: var(--navy);
+            font-size: .84rem;
+            font-weight: 600;
+        }
+        .tagline::before, .tagline::after { color: var(--gold); content: '✦'; font-size: .68rem; }
+        .intro { max-width: 470px; margin: 14px auto 0; color: var(--navy-soft); font-size: 1rem; }
+
+        .status-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            max-width: 660px;
+            margin: 25px auto 0;
+            padding: 13px 16px;
+            border: 1px solid rgba(194, 154, 69, .32);
+            border-radius: 8px;
+            background: rgba(255, 253, 248, .9);
+            text-align: left;
+        }
+        .status-sparkle { flex: 0 0 auto; color: var(--gold); font-size: 1.1rem; line-height: 1.35; }
+        .status-note p { margin: 0; color: var(--navy-soft); font-size: .84rem; }
+        .status-note strong { color: var(--navy); }
+
+        .section { padding: 25px 0 0; }
+        .section-heading { margin: 0 0 14px; text-align: center; }
+        .section-heading h2 { margin: 0; font-family: 'DM Serif Display', Georgia, serif; font-size: 1.8rem; font-weight: 400; }
+        .section-heading p { margin: 2px 0 0; color: var(--ink-muted); font-size: .8rem; }
+
+        .product-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        .product-card {
+            display: grid;
+            grid-template-columns: 42px minmax(0, 1fr);
+            align-items: center;
+            gap: 13px;
+            min-height: 78px;
+            padding: 12px 15px;
+            min-width: 0;
+            border: 1px solid rgba(48, 64, 88, .07);
+            border-radius: 8px;
+            background: var(--paper);
+            box-shadow: 0 7px 20px rgba(48, 64, 88, .055);
+            transition: transform .24s ease, box-shadow .24s ease;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .product-card:nth-child(1) { background: linear-gradient(110deg, var(--peach), var(--paper) 70%); }
+        .product-card:nth-child(2) { background: linear-gradient(110deg, var(--sky), var(--paper) 70%); }
+        .product-card:nth-child(3) { background: linear-gradient(110deg, var(--pink), var(--paper) 70%); }
+        .product-index {
+            display: grid;
+            width: 38px;
+            aspect-ratio: 1;
+            place-items: center;
+            border: 1px solid rgba(194, 154, 69, .36);
+            border-radius: 50%;
+            color: var(--gold);
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: 1rem;
+        }
+        .product-caption { margin: 0; color: var(--navy); font-size: .9rem; font-weight: 600; }
+        .product-type { display: block; margin-bottom: 2px; color: var(--ink-muted); font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+        .price-grid { display: grid; grid-template-columns: 1.35fr .85fr; gap: 14px; }
+        .price-card {
+            padding: 16px;
+            border: 1px solid rgba(48, 64, 88, .08);
+            border-radius: 8px;
+            background: rgba(255, 253, 248, .91);
+        }
+        .price-card h3 { margin: 0 0 11px; font-family: 'DM Serif Display', Georgia, serif; font-size: 1.25rem; font-weight: 400; }
+        .sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+        .size-price { padding: 8px 4px; border-radius: 6px; background: #f5f0e5; text-align: center; }
+        .size-price span { display: block; color: var(--ink-muted); font-size: .7rem; }
+        .size-price strong { display: block; color: var(--navy); font-size: 1rem; }
+        .keychain-price { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 55px; }
+        .keychain-price strong { color: var(--navy); font-size: 1.25rem; }
+        .keychain-price span { color: var(--ink-muted); font-size: .8rem; }
+
+        .event-banner {
+            margin: 20px 0 0;
+            padding: 18px 20px;
+            border-radius: 8px;
+            background: var(--navy);
+            color: #fffdf8;
+            text-align: center;
+            box-shadow: 0 10px 24px rgba(48, 64, 88, .13);
+        }
+        .event-banner::before { display: block; margin-bottom: 4px; color: #e9cb83; content: '✦  ✦  ✦'; font-size: .72rem; letter-spacing: .35em; }
+        .event-details { margin: 0; font-size: .95rem; font-weight: 600; line-height: 1.65; }
+        .event-place { color: #e5dfd1; font-size: .83rem; font-weight: 400; }
+        .map-section { margin-top: 24px; }
+        .map-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 11px; }
+        .map-heading h2 { margin: 0; font-family: 'DM Serif Display', Georgia, serif; font-size: 1.55rem; font-weight: 400; }
+        .map-heading p { margin: 2px 0 0; color: var(--ink-muted); font-size: .78rem; }
+        .map-link { flex: 0 0 auto; color: var(--navy-soft); font-size: .74rem; font-weight: 600; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+        .map-link:hover { color: var(--gold); }
+        .map-frame { height: min(390px, 74vw); min-height: 280px; overflow: hidden; border: 1px solid rgba(48, 64, 88, .1); border-radius: 8px; background: var(--sky); box-shadow: var(--shadow); }
+        .map-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+        .snow-canvas { position: fixed; z-index: 15; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+        .music-player {
+            position: fixed;
+            z-index: 20;
+            right: max(12px, env(safe-area-inset-right));
+            bottom: max(12px, env(safe-area-inset-bottom));
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: min(148px, calc(100vw - 24px));
+            margin: 0;
+            padding: 7px;
+            border: 1px solid rgba(194, 154, 69, .24);
+            border-radius: 999px;
+            background: rgba(255, 253, 248, .95);
+            box-shadow: 0 8px 24px rgba(48, 64, 88, .14);
+            backdrop-filter: blur(12px);
+        }
+        .music-toggle {
+            display: grid;
+            flex: 0 0 34px;
+            width: 34px;
+            height: 34px;
+            place-items: center;
+            padding: 0;
+            border: 1px solid var(--navy);
+            border-radius: 50%;
+            background: var(--navy);
+            color: #ead9aa;
+            font: inherit;
+            font-size: 1.15rem;
+            font-weight: 600;
+            line-height: 1;
+            cursor: pointer;
+            transition: background .2s ease, color .2s ease, transform .2s ease;
+        }
+        .music-toggle:hover { transform: translateY(-1px); background: var(--paper); color: var(--navy); }
+        .music-toggle:focus-visible, .volume-control input:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+        .volume-control { display: flex; flex: 1; align-items: center; min-width: 0; }
+        .volume-control input { width: 100%; min-width: 0; margin: 0; accent-color: var(--gold); cursor: pointer; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+        footer { padding: 24px 0 30px; text-align: center; }
+        .supporting { margin: 0; font-family: 'Satisfy', cursive; color: var(--navy); font-size: 1.55rem; }
+        .footer-sparkle { margin-top: 3px; color: var(--gold); font-size: .7rem; letter-spacing: .5em; }
+        .footer-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 18px;
+            max-width: 700px;
+            margin: 18px auto 0;
+            padding-top: 15px;
+            border-top: 1px solid rgba(194, 154, 69, .28);
+        }
+        .footer-nav a { color: var(--navy-soft); font-size: .76rem; font-weight: 600; text-decoration: none; transition: color .2s ease; }
+        .footer-nav a:hover { color: var(--gold); }
+        .footer-nav a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+        .social-icons { display: flex; justify-content: center; gap: 18px; margin: 22px 0 14px; }
+        .social-icons img { display: block; width: 22px; height: 22px; opacity: .68; filter: grayscale(1); transition: opacity .2s ease, filter .2s ease, transform .2s ease; }
+        .social-icons a:hover img { opacity: 1; filter: grayscale(0); transform: translateY(-2px); }
+        .footer-copyright { margin: 0; color: var(--ink-muted); font-size: .68rem; }
+        .footer-legal { display: flex; justify-content: center; gap: 10px; margin-top: 8px; color: var(--gold); font-size: .7rem; }
+        .footer-legal a { color: var(--navy-soft); text-decoration: none; }
+        .footer-legal a:hover { color: var(--gold); text-decoration: underline; }
+        .maintained { margin: 13px 0 0; color: var(--ink-muted); font-size: .68rem; }
+
+        @media (min-width: 720px) {
+            .page-shell { width: min(100% - 48px, 880px); }
+            .masthead { padding-top: 34px; }
+            .hero { padding: 33px 0 18px; }
+            .status-note { margin-top: 30px; }
+            .section { padding-top: 31px; }
+            .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+            .product-card { grid-template-columns: 1fr; justify-items: start; align-content: space-between; min-height: 132px; padding: 15px; }
+            .product-caption { font-size: .86rem; }
+            .price-grid { gap: 20px; }
+            .price-card { padding: 20px 22px; }
+            .event-banner { margin-top: 24px; padding: 21px; }
+            .event-details { font-size: 1.06rem; }
+            footer { padding-top: 28px; }
+        }
+        @media (min-width: 1024px) and (orientation: landscape) {
+            .page-shell { width: min(100% - 88px, 1160px); }
+            main.page-shell {
+                display: grid;
+                grid-template-columns: minmax(0, 1.4fr) minmax(330px, .8fr);
+                column-gap: 36px;
+                align-items: start;
+            }
+            main.page-shell > .hero { grid-column: 1 / -1; }
+            main.page-shell > section[aria-labelledby="preview-title"] { grid-column: 1; grid-row: 2; }
+            main.page-shell > section[aria-labelledby="prices-title"] { grid-column: 2; grid-row: 2; }
+            main.page-shell > .event-banner {
+                display: grid;
+                grid-column: 1 / -1;
+                grid-row: 3;
+                grid-template-columns: 1.2fr 1fr;
+                align-items: center;
+                column-gap: 28px;
+            }
+            main.page-shell > .event-banner::before { grid-column: 1 / -1; }
+            main.page-shell > .event-banner .event-place { grid-column: 2; }
+            main.page-shell > .map-section { grid-column: 1 / -1; grid-row: 4; }
+            .price-grid { grid-template-columns: 1fr; gap: 12px; }
+            .product-card { min-height: 148px; }
+            .map-frame { height: 380px; }
+        }
+        @media (max-width: 520px) {
+            .music-player { width: min(148px, calc(100vw - 24px)); }
+        }
+        @media (max-width: 390px) {
+            .page-shell { width: min(100% - 24px, 1040px); }
+            .product-grid { gap: 8px; }
+            .product-card { grid-template-columns: 34px minmax(0, 1fr); min-height: 70px; padding: 10px 12px; }
+            .product-index { width: 32px; }
+            .product-caption { font-size: .82rem; }
+            .price-grid { gap: 8px; }
+            .price-card { padding: 12px 10px; }
+            .size-price { padding: 7px 2px; }
+            .size-price span { font-size: .64rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <header class="masthead page-shell">
+        <img class="logo" src="../APSC_LOGO.png" alt="Asian Peer Support Club">
+        <p class="presents">PRESENTS</p>
+    </header>
+
+    <section class="music-player" aria-label="Optional holiday background music">
+        <button class="music-toggle" id="music-toggle" type="button" aria-label="Play holiday music" title="Play holiday music" aria-pressed="false"><span aria-hidden="true">♫</span></button>
+        <label class="volume-control" for="music-volume">
+            <span class="sr-only">Music volume</span>
+            <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.22">
+        </label>
+        <output class="sr-only" id="music-volume-value" for="music-volume">22%</output>
+        <span class="sr-only" id="music-status" aria-live="polite">Starting music...</span>
+    </section>
+
+    <main class="page-shell">
+        <section class="hero" aria-labelledby="page-title">
+            <p class="eyebrow">A little fundraiser for a lot of joy</p>
+            <h1 id="page-title">Squish <span class="ampersand">&amp;</span> Shop</h1>
+            <p class="tagline">Little Things, Big Smiles!</p>
+            <p class="intro">Come shop trendy squishy toys and cute keychains!</p>
+            <aside class="status-note" aria-label="Fundraiser preparation status">
+                <span class="status-sparkle" aria-hidden="true">✦</span>
+                <p><strong>We’re still getting everything ready.</strong> Product selections and details are not finalized yet. These are just a few ideas; check back here for updates!</p>
+            </aside>
+        </section>
+
+        <section class="section" aria-labelledby="preview-title">
+            <div class="section-heading">
+                <h2 id="preview-title">A peek at the possibilities</h2>
+                <p>Early ideas only; the final selection is still being prepared</p>
+            </div>
+            <div class="product-grid">
+                <article class="product-card">
+                    <span class="product-index" aria-hidden="true">01</span>
+                    <p class="product-caption"><span class="product-type">Squishy idea</span>Dumpling bun squishy</p>
+                </article>
+                <article class="product-card">
+                    <span class="product-index" aria-hidden="true">02</span>
+                    <p class="product-caption"><span class="product-type">Squishy idea</span>Butter squishy</p>
+                </article>
+                <article class="product-card">
+                    <span class="product-index" aria-hidden="true">03</span>
+                    <p class="product-caption"><span class="product-type">Keychain idea</span>Pink bunny plush keychain</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="prices-title">
+            <div class="section-heading">
+                <h2 id="prices-title">A little something for everyone</h2>
+            </div>
+            <div class="price-grid">
+                <article class="price-card">
+                    <h3>Squishy Toys</h3>
+                    <div class="sizes">
+                        <div class="size-price"><span>Small</span><strong>$3</strong></div>
+                        <div class="size-price"><span>Medium</span><strong>$5</strong></div>
+                        <div class="size-price"><span>Large</span><strong>$8</strong></div>
+                    </div>
+                </article>
+                <article class="price-card">
+                    <h3>Keychains</h3>
+                    <div class="keychain-price"><strong>$3</strong><span>each</span></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="event-banner" aria-label="Date and location">
+            <p class="event-details">January 19-21, 2027 (Tuesday - Thursday)</p>
+            <p class="event-details event-place">Main Hallway, During Lunch</p>
+        </section>
+        <section class="map-section" aria-labelledby="map-title">
+            <div class="map-heading">
+                <div>
+                    <h2 id="map-title">Find the School</h2>
+                    <p>Clarksburg High School · Clarksburg, Maryland</p>
+                </div>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Clarksburg+High+School%2C+Clarksburg%2C+MD" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+            </div>
+            <div class="map-frame">
+                <iframe
+                    title="Map showing Clarksburg High School in Clarksburg, Maryland"
+                    src="https://maps.google.com/maps?q=Clarksburg%20High%20School%2C%20Clarksburg%2C%20MD&amp;z=15&amp;output=embed"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer class="page-shell">
+        <p class="supporting">Supporting future APSC activities!</p>
+        <div class="footer-sparkle" aria-hidden="true">✦ · ✦ · ✦</div>
+        <nav class="footer-nav" aria-label="APSC pages">
+            <a href="../index.html">Home</a>
+            <a href="../about.html">About</a>
+            <a href="../contact.html">Contact</a>
+            <a href="../events.html">Events</a>
+            <a href="../index.html#meeting-section">Meetings</a>
+            <a href="../announcements.html">Announcements</a>
+            <a href="../support.html">Get Support</a>
+            <a href="../guestbook.html">Feedback</a>
+            <a href="../index.html#support">Donate</a>
+        </nav>
+        <div class="social-icons" aria-label="APSC social media">
+            <a href="https://www.instagram.com/cburg_apsc/" target="_blank" rel="noopener noreferrer"><img src="../instagram_icon.png" alt="Instagram"></a>
+            <a href="https://www.tiktok.com/@asian.peer.support.club" target="_blank" rel="noopener noreferrer"><img src="../tiktok_icon.png" alt="TikTok"></a>
+            <a href="https://youtube.com/@asianpeersupportclub" target="_blank" rel="noopener noreferrer"><img src="../youtube_icon.png" alt="YouTube"></a>
+            <a href="https://www.facebook.com/share/1JPeJSg5Lu/" target="_blank" rel="noopener noreferrer"><img src="../facebook_icon.png" alt="Facebook"></a>
+        </div>
+        <p class="footer-copyright">© 2026 ASIAN PEER SUPPORT CLUB | CLARKSBURG HIGH SCHOOL</p>
+        <div class="footer-legal">
+            <a href="../Privacy_Policy.html">Privacy Policy</a>
+            <span aria-hidden="true">|</span>
+            <a href="../Terms_of_Use.html">Terms of Use</a>
+        </div>
+        <p class="maintained">Maintained by the APSC Web Team</p>
+    </footer>
+    <script>
+        const musicToggle = document.getElementById('music-toggle');
+        const musicStatus = document.getElementById('music-status');
+        const musicVolume = document.getElementById('music-volume');
+        const musicVolumeValue = document.getElementById('music-volume-value');
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        const melody = [
+            [493.88, 0.42], [493.88, 0.42], [493.88, 0.78],
+            [493.88, 0.42], [493.88, 0.42], [493.88, 0.78],
+            [493.88, 0.42], [587.33, 0.42], [392, 0.52], [440, 0.52], [493.88, 1.05],
+            [523.25, 0.42], [523.25, 0.42], [523.25, 0.42], [523.25, 0.42], [523.25, 0.42],
+            [493.88, 0.42], [493.88, 0.42], [493.88, 0.42], [493.88, 0.42],
+            [440, 0.42], [440, 0.42], [493.88, 0.42], [440, 0.78], [587.33, 0.78]
+        ];
+        const chords = [
+            [196, 246.94, 293.66],
+            [164.81, 196, 246.94],
+            [130.81, 164.81, 196],
+            [146.83, 185, 220]
+        ];
+        let audioContext;
+        let masterGain;
+        let scheduler;
+        let nextNoteTime = 0;
+        let noteIndex = 0;
+        let musicIsPlaying = false;
+
+        function playTone(frequency, startTime, duration, level, type, attack = 0.025) {
+            const oscillator = audioContext.createOscillator();
+            const envelope = audioContext.createGain();
+            oscillator.type = type;
+            oscillator.frequency.setValueAtTime(frequency, startTime);
+            envelope.gain.setValueAtTime(0.0001, startTime);
+            envelope.gain.exponentialRampToValueAtTime(level, startTime + attack);
+            envelope.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+            oscillator.connect(envelope);
+            envelope.connect(masterGain);
+            oscillator.start(startTime);
+            oscillator.stop(startTime + duration + 0.03);
+        }
+
+        function scheduleMusic() {
+            while (nextNoteTime < audioContext.currentTime + 0.12) {
+                const index = noteIndex % melody.length;
+                const [frequency, beat] = melody[index];
+                const duration = beat * 0.9;
+                playTone(frequency, nextNoteTime, duration, 0.28, 'sine', 0.012);
+                playTone(frequency * 2.01, nextNoteTime + 0.006, duration * 0.68, 0.065, 'sine', 0.018);
+                playTone(frequency * 3.01, nextNoteTime + 0.012, duration * 0.42, 0.022, 'sine', 0.02);
+                if (index % 6 === 0) {
+                    chords[Math.floor(index / 6) % chords.length].forEach((chordTone, voice) => {
+                        playTone(chordTone, nextNoteTime + voice * 0.035, 1.48, 0.035, 'triangle', 0.3);
+                    });
+                }
+                nextNoteTime += beat;
+                noteIndex += 1;
+            }
+        }
+
+        async function startMusic(automatic = false) {
+            if (!AudioContextClass) {
+                musicStatus.textContent = 'Audio playback is not supported in this browser';
+                return;
+            }
+
+            try {
+                if (!audioContext) {
+                    audioContext = new AudioContextClass();
+                    masterGain = audioContext.createGain();
+                    masterGain.gain.value = Number(musicVolume.value);
+                    masterGain.connect(audioContext.destination);
+                }
+                await audioContext.resume();
+                if (audioContext.state !== 'running') throw new Error('Audio playback is blocked');
+                musicIsPlaying = true;
+                nextNoteTime = audioContext.currentTime + 0.05;
+                scheduleMusic();
+                scheduler = window.setInterval(scheduleMusic, 80);
+                musicToggle.setAttribute('aria-label', 'Pause holiday music');
+                musicToggle.setAttribute('title', 'Pause holiday music');
+                musicToggle.setAttribute('aria-pressed', 'true');
+                musicStatus.textContent = 'Playing';
+            } catch {
+                musicIsPlaying = false;
+                musicToggle.setAttribute('aria-label', 'Play holiday music');
+                musicToggle.setAttribute('title', 'Play holiday music');
+                musicToggle.setAttribute('aria-pressed', 'false');
+                musicStatus.textContent = automatic ? 'Tap Play to start' : 'Could not start audio';
+            }
+        }
+
+        musicToggle.addEventListener('click', () => {
+            if (musicIsPlaying) {
+                clearInterval(scheduler);
+                musicIsPlaying = false;
+                musicToggle.setAttribute('aria-label', 'Play holiday music');
+                musicToggle.setAttribute('title', 'Play holiday music');
+                musicToggle.setAttribute('aria-pressed', 'false');
+                musicStatus.textContent = 'Music is off';
+            } else {
+                startMusic();
+            }
+        });
+
+        musicVolume.addEventListener('input', () => {
+            musicVolumeValue.value = `${Math.round(Number(musicVolume.value) * 100)}%`;
+            musicVolumeValue.textContent = musicVolumeValue.value;
+            if (masterGain && audioContext) {
+                masterGain.gain.setTargetAtTime(Number(musicVolume.value), audioContext.currentTime, 0.04);
+            }
+        });
+
+        startMusic(true);
+    </script>
+    <canvas class="snow-canvas" id="snow-canvas" aria-hidden="true"></canvas>
+    <script>
+        const snowCanvas = document.getElementById('snow-canvas');
+        const snowContext = snowCanvas.getContext('2d');
+        const snowMaskCanvas = document.createElement('canvas');
+        const snowMaskContext = snowMaskCanvas.getContext('2d', { willReadFrequently: true });
+        const snowMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const snowSurfaceSelector = '.status-note, .tagline, .product-card, .price-card, .event-banner, .map-frame';
+        const snowTextSelector = 'h1, h2, .product-caption, .price-card h3, .event-details';
+        let snowWidth = 0;
+        let snowHeight = 0;
+        let snowPixelRatio = 1;
+        let snowSurfaces = [];
+        let snowflakes = [];
+        let snowMaskData = null;
+        let snowMaskReady = false;
+        let snowMaskTimer;
+        let lastSnowFrame = 0;
+        let snowWind = 0;
+        let snowWindTarget = 0;
+        let nextWindChange = 0;
+
+        function fitSnowCanvas() {
+            const previousDepths = new Map(snowSurfaces.map(surface => [surface.element, surface.depth]));
+            const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+            snowPixelRatio = pixelRatio;
+            snowWidth = window.innerWidth;
+            snowHeight = window.innerHeight;
+            snowCanvas.width = Math.round(snowWidth * pixelRatio);
+            snowCanvas.height = Math.round(snowHeight * pixelRatio);
+            snowMaskCanvas.width = snowCanvas.width;
+            snowMaskCanvas.height = snowCanvas.height;
+            snowContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+            snowMaskContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+            snowSurfaces = [...document.querySelectorAll(snowSurfaceSelector)].map(element => {
+                const rect = element.getBoundingClientRect();
+                const style = window.getComputedStyle(element);
+                const leftInset = Math.min(parseFloat(style.borderTopLeftRadius) || 0, rect.height / 2, rect.width / 2);
+                const rightInset = Math.min(parseFloat(style.borderTopRightRadius) || 0, rect.height / 2, rect.width / 2);
+                const usableWidth = Math.max(1, rect.width - leftInset - rightInset);
+                const cells = Math.max(2, Math.ceil(usableWidth / 6));
+                const previous = previousDepths.get(element) || [];
+                const depth = Array.from({ length: cells }, (_, index) => {
+                    const oldIndex = Math.min(previous.length - 1, Math.floor(index / cells * previous.length));
+                    return previous.length ? previous[oldIndex] : 0;
+                });
+                return { element, depth, leftInset, rightInset };
+            });
+            const flakeCount = snowWidth < 600 ? 56 : 88;
+            snowflakes = Array.from({ length: flakeCount }, () => createSnowflake(true));
+            rebuildTextMask();
+        }
+
+        function rebuildTextMask() {
+            snowMaskReady = false;
+            snowMaskContext.clearRect(0, 0, snowWidth, snowHeight);
+            const range = document.createRange();
+            document.querySelectorAll(snowTextSelector).forEach(element => {
+                const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+                let textNode;
+                while ((textNode = walker.nextNode())) {
+                    const style = window.getComputedStyle(textNode.parentElement || element);
+                    snowMaskContext.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+                    snowMaskContext.textBaseline = 'alphabetic';
+                    let offset = 0;
+                    for (const character of textNode.textContent) {
+                        const start = offset;
+                        offset += character.length;
+                        if (/^\s+$/u.test(character)) continue;
+                        range.setStart(textNode, start);
+                        range.setEnd(textNode, offset);
+                        const rect = range.getBoundingClientRect();
+                        if (!rect.width || !rect.height) continue;
+                        const metrics = snowMaskContext.measureText(character);
+                        const ascent = metrics.actualBoundingBoxAscent || parseFloat(style.fontSize) * 0.75;
+                        const descent = metrics.actualBoundingBoxDescent || 0;
+                        const glyphHeight = ascent + descent;
+                        const baseline = rect.top + (rect.height - glyphHeight) / 2 + ascent;
+                        snowMaskContext.fillText(character, rect.left, baseline);
+                    }
+                }
+            });
+            snowMaskData = snowMaskContext.getImageData(0, 0, snowMaskCanvas.width, snowMaskCanvas.height).data;
+            snowMaskReady = true;
+        }
+
+        function createSnowflake(startOnScreen = false) {
+            const layer = Math.random();
+            const radius = layer < 0.68
+                ? 0.7 + Math.random() * 0.75
+                : layer < 0.94
+                    ? 1.45 + Math.random() * 0.85
+                    : 2.4 + Math.random() * 1.1;
+            return {
+                x: Math.random() * snowWidth,
+                y: startOnScreen ? Math.random() * snowHeight : -Math.random() * snowHeight * 0.25,
+                radius,
+                speed: 0.34 + radius * 0.42 + Math.random() * 0.24,
+                drift: (Math.random() - 0.5) * 0.22,
+                sail: 0.2 + radius * 0.32,
+                sway: 0.06 + radius * 0.06,
+                phase: Math.random() * Math.PI * 2,
+                opacity: Math.min(0.92, 0.58 + radius * 0.1 + Math.random() * 0.2),
+                state: 'falling',
+                velocityX: 0,
+                restFrames: 0,
+                slideFrames: 0
+            };
+        }
+
+        function firstTextPixelAt(x, top, bottom) {
+            if (!snowMaskReady || x < 0 || x >= snowWidth) return null;
+            const pixelX = Math.floor(x * snowPixelRatio);
+            const firstY = Math.max(0, Math.floor(Math.min(top, bottom) * snowPixelRatio));
+            const lastY = Math.min(snowMaskCanvas.height - 1, Math.ceil(Math.max(top, bottom) * snowPixelRatio));
+            for (let pixelY = firstY; pixelY <= lastY; pixelY += 1) {
+                const alphaIndex = (pixelY * snowMaskCanvas.width + pixelX) * 4 + 3;
+                if (snowMaskData[alphaIndex] > 44) return pixelY / snowPixelRatio;
+            }
+            return null;
+        }
+
+        function findTextContact(x, top, bottom, radius) {
+            let contact = null;
+            for (const offset of [-radius * 0.55, 0, radius * 0.55]) {
+                const pixel = firstTextPixelAt(x + offset, top, bottom);
+                if (pixel !== null && (contact === null || pixel < contact)) contact = pixel;
+            }
+            return contact;
+        }
+
+        function estimateTextSlope(x, y, radius) {
+            const probe = Math.max(2.5, radius * 1.4);
+            const left = firstTextPixelAt(x - probe, y - 4, y + 4);
+            const right = firstTextPixelAt(x + probe, y - 4, y + 4);
+            if (left === null || right === null) return 0;
+            return Math.max(-1.5, Math.min(1.5, (right - left) / (probe * 2)));
+        }
+
+        function followTextSurface(flake, frameScale) {
+            const contact = findTextContact(flake.x, flake.y + flake.radius - 4, flake.y + flake.radius + 4, flake.radius);
+            if (contact === null) {
+                flake.state = 'falling';
+                return false;
+            }
+
+            const slope = estimateTextSlope(flake.x, contact, flake.radius);
+            flake.y = contact - flake.radius;
+            if (flake.state === 'resting' && Math.abs(slope) < 0.16 && flake.restFrames > 0) {
+                flake.restFrames -= frameScale;
+                return true;
+            }
+
+            flake.state = 'sliding';
+            flake.velocityX = Math.max(-1.4, Math.min(1.4, flake.velocityX + (slope * 0.08 + snowWind * 0.012) * frameScale));
+            const nextX = flake.x + flake.velocityX * frameScale;
+            const nextContact = findTextContact(nextX, contact - 4, contact + 5, flake.radius);
+            if (nextContact === null) {
+                flake.state = 'falling';
+                return false;
+            }
+
+            flake.x = nextX;
+            flake.y = nextContact - flake.radius;
+            flake.slideFrames += frameScale;
+            if (flake.slideFrames > 75) flake.state = 'falling';
+            return flake.state === 'sliding';
+        }
+
+        function drawSnowflake(flake) {
+            snowContext.beginPath();
+            if (flake.radius > 2.2) {
+                snowContext.ellipse(flake.x, flake.y, flake.radius * 0.62, flake.radius * 1.5, snowWind * 0.2, 0, Math.PI * 2);
+            } else {
+                snowContext.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+            }
+            snowContext.fillStyle = `rgba(248, 252, 255, ${flake.opacity})`;
+            snowContext.shadowColor = `rgba(128, 157, 184, ${flake.opacity * 0.55})`;
+            snowContext.shadowBlur = flake.radius > 2.2 ? 5 : 2.5;
+            snowContext.fill();
+            snowContext.shadowBlur = 0;
+            snowContext.strokeStyle = `rgba(128, 157, 184, ${flake.opacity * 0.28})`;
+            snowContext.lineWidth = 0.4;
+            snowContext.stroke();
+        }
+
+        function drawSnowCap(surface, rect) {
+            if (!surface.depth.some(depth => depth > 0)) return;
+            const left = rect.left + surface.leftInset;
+            const right = rect.right - surface.rightInset;
+            const width = right - left;
+            if (width <= 0) return;
+            const cellWidth = width / surface.depth.length;
+            snowContext.beginPath();
+            snowContext.moveTo(left, rect.top);
+            surface.depth.forEach((depth, index) => {
+                const x = left + (index + 0.5) * cellWidth;
+                const y = rect.top - depth;
+                snowContext.quadraticCurveTo(x, y, x + cellWidth / 2, y);
+            });
+            snowContext.lineTo(right, rect.top);
+            snowContext.closePath();
+            snowContext.fillStyle = 'rgba(255, 255, 255, .9)';
+            snowContext.shadowColor = 'rgba(177, 194, 210, .28)';
+            snowContext.shadowBlur = 2;
+            snowContext.fill();
+            snowContext.shadowBlur = 0;
+            snowContext.strokeStyle = 'rgba(190, 205, 218, .55)';
+            snowContext.lineWidth = 0.6;
+            snowContext.stroke();
+        }
+
+        function animateSnow(timestamp) {
+            const frameScale = lastSnowFrame ? Math.min((timestamp - lastSnowFrame) / 16.67, 2) : 1;
+            lastSnowFrame = timestamp;
+            if (timestamp >= nextWindChange) {
+                snowWindTarget = (Math.random() - 0.5) * 0.62;
+                nextWindChange = timestamp + 2800 + Math.random() * 3200;
+            }
+            snowWind += (snowWindTarget - snowWind) * 0.0025 * frameScale;
+            snowContext.clearRect(0, 0, snowWidth, snowHeight);
+            const visibleSurfaces = snowSurfaces.map(surface => ({
+                surface,
+                rect: surface.element.getBoundingClientRect()
+            })).filter(({ rect }) => rect.bottom > 0 && rect.top < snowHeight);
+
+            visibleSurfaces.forEach(({ surface, rect }) => drawSnowCap(surface, rect));
+
+            snowflakes.forEach(flake => {
+                if (flake.state !== 'falling' && followTextSurface(flake, frameScale)) {
+                    drawSnowflake(flake);
+                    return;
+                }
+
+                const previousY = flake.y;
+                flake.x += (flake.drift + snowWind * flake.sail + Math.sin(timestamp * 0.0007 + flake.phase) * flake.sway) * frameScale;
+                flake.y += flake.speed * frameScale;
+                if (flake.x < 0) flake.x = snowWidth;
+                if (flake.x > snowWidth) flake.x = 0;
+
+                const textContact = findTextContact(flake.x, previousY - flake.radius, flake.y + flake.radius, flake.radius);
+                if (textContact !== null) {
+                    const slope = estimateTextSlope(flake.x, textContact, flake.radius);
+                    flake.y = textContact - flake.radius;
+                    flake.slideFrames = 0;
+                    if (Math.abs(slope) >= 0.16) {
+                        flake.state = 'sliding';
+                        flake.velocityX = slope * 0.35 + snowWind * 0.08;
+                    } else {
+                        flake.state = 'resting';
+                        flake.restFrames = 28 + Math.random() * 42;
+                    }
+                    drawSnowflake(flake);
+                    return;
+                }
+
+                let landed = false;
+                for (const { surface, rect } of visibleSurfaces) {
+                    const left = rect.left + surface.leftInset;
+                    const right = rect.right - surface.rightInset;
+                    const width = right - left;
+                    if (width <= 0 || flake.x < left || flake.x > right) continue;
+                    const cell = Math.min(surface.depth.length - 1, Math.floor((flake.x - left) / width * surface.depth.length));
+                    const landingY = rect.top - surface.depth[cell];
+                    if (previousY <= landingY && flake.y + flake.radius >= landingY) {
+                        for (let offset = -3; offset <= 3; offset += 1) {
+                            const spreadCell = cell + offset;
+                            if (spreadCell < 0 || spreadCell >= surface.depth.length) continue;
+                            const mound = 1.15 * Math.exp(-(offset * offset) / 4.5);
+                            surface.depth[spreadCell] = Math.min(9, surface.depth[spreadCell] + mound);
+                        }
+                        landed = true;
+                        break;
+                    }
+                }
+
+                if (landed || flake.y > snowHeight + flake.radius) Object.assign(flake, createSnowflake());
+                drawSnowflake(flake);
+            });
+
+            window.requestAnimationFrame(animateSnow);
+        }
+
+        if (snowContext && !snowMotionPreference.matches) {
+            fitSnowCanvas();
+            window.addEventListener('resize', fitSnowCanvas, { passive: true });
+            window.addEventListener('scroll', () => {
+                snowMaskReady = false;
+                window.clearTimeout(snowMaskTimer);
+                snowMaskTimer = window.setTimeout(rebuildTextMask, 120);
+            }, { passive: true });
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuildTextMask);
+            window.requestAnimationFrame(animateSnow);
+        }
+    </script>
+</body>
+</html>
